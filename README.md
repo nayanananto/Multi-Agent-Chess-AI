@@ -1,14 +1,37 @@
 # Multi-Agent Chess AI
 
-An OpenAI-based chess project that combines specialist analysis, peer review,
-and equal top-choice preference aggregation.
+Multi-Agent Chess AI explores how several AI agents can work together to
+choose a chess move. The main focus is **multi-agent orchestration and analysis
+exchange**. The system assigns different chess responsibilities, coordinates
+the agents, lets them review each other's ideas, and combines their preferences
+into one move.
 
-Five GPT-4o mini agents cover forcing moves, tactics, material, position, and
-endgames. A sixth agent uses deterministic board features. The system proposes
-legal moves, builds a candidate pool, collects initial rankings, exchanges peer
-messages, and generates revised rankings before selecting one move.
+The agent roles are based on groups of chess ideas. For example, the tactics
+agent looks for forks, pins, and discovered attacks. It studies moves that may
+create these opportunities from the current board position. Other agents
+consider mating threats, material gains, defense, and endgame progress.
+
+The project runs locally in Python and uses OpenAI GPT-4o mini through API
+calls. The experiment compares the multi-agent system with one general agent
+on the same Lichess puzzle positions. Stockfish evaluates the chosen moves
+after each method has made its decision.
 
 ## Method
+
+The workflow starts from a position that could occur during a chess game.
+Agents study the current board and suggest possible next moves.
+
+1. **Prepare the board.** Python-chess provides legal moves and facts such as
+   checks, captures, attackers, and defenders.
+2. **Analyze from different roles.** Five GPT-4o mini agents suggest moves
+   under their own chess objectives. A local rule-based verifier adds a
+   deterministic view. Their proposals form one shared candidate set.
+3. **Exchange and review ideas.** Agents rank the candidates and provide short
+   reasons. Related agents' reviews become shared messages.
+4. **Reconsider the choices.** Each agent reads these messages and ranks the
+   same candidates again.
+5. **Select one move.** The system combines the top-choice preferences using
+   the same selection rule for all agents.
 
 ```mermaid
 flowchart LR
@@ -22,8 +45,31 @@ flowchart LR
     H --> I[Stockfish evaluation]
 ```
 
-The role definitions and rubrics are fixed in code. Agents use prompt-based
-specialization with the hosted model's existing weights.
+### How the specialist roles are defined
+
+| Role | Chess ideas it examines |
+|---|---|
+| Forcing moves | Checks, forced replies, and mating threats |
+| Tactics | Forks, pins, skewers, and discovered attacks |
+| Material | Captures, exchanges, sacrifices, and possible material gains |
+| Position and defense | Piece coordination, threats, and weaknesses |
+| Endgame | Pawn promotion, king activity, and pawn races |
+| Rule-based verifier | Legal board facts and fixed candidate scores |
+
+A fork attacks multiple targets at once. A discovered attack happens when
+moving one piece opens an attack by another. Agents examine whether candidate
+moves can create advantages like these and what risks may follow.
+
+Each LLM role is defined by its system prompt, objective, and checklist in
+`chess_ai/specialties.py`. The prompts are linked to relevant Lichess chess
+themes. All five roles use the same GPT-4o mini model.
+
+### How orchestration connects the agents
+
+The Python orchestrator runs each analysis phase, collects proposals, routes
+peer reviews, and starts the next ranking phase. Short reasons and review
+messages let agents consider ideas from other specialties before the move is
+selected. Each stage is saved in a JSON trace so the process can be inspected.
 
 Each agent contributes one top-choice preference. A move supported by at least
 four of the six agents is selected. Otherwise, a ranking score selects a final

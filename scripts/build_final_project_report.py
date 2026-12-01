@@ -315,22 +315,30 @@ pre{{background:#eef1ef;padding:16px;white-space:pre-wrap;font:13px/1.7 Consolas
 a{{color:#255c70}}summary{{cursor:pointer;color:#255c70;font-weight:bold;padding:12px 0}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:25px}}
 @media(max-width:720px){{main{{padding:25px 18px;margin:0}}h1{{font-size:36px}}.two{{display:block}}table{{font-size:11px}}td,th{{padding:7px}}}}
-@media print{{@page{{size:A4;margin:14mm}}body{{background:white;font-size:10.5pt}}main{{margin:0;padding:0}}h1{{font-size:30pt}}h2{{font-size:16pt;break-after:avoid}}h3{{break-after:avoid}}figure,tr{{break-inside:avoid}}table{{font-size:9pt}}.pieces{{font-size:30pt}}}}
+@media print{{@page{{size:A4;margin:14mm}}body{{background:white;font-size:10.5pt;line-height:1.5}}main{{margin:0;padding:0}}h1{{font-size:30pt}}h2{{font-size:16pt;margin:24px 0 10px;break-after:avoid}}h3{{break-after:avoid}}p{{margin:6px 0 10px}}figure{{margin:14px 0}}figure,tr,table{{break-inside:avoid}}table{{font-size:9pt}}.lead{{font-size:16px}}.pieces{{font-size:26pt}}}}
 </style></head><body><main>
 <div class="eyebrow">Project report · 20 paired chess positions · 1 December 2026</div>
 <div class="pieces" aria-label="Chess pieces">♔ ♕ ♗ ♘ ♖ ♙</div>
 <h1>Inside the Chess Council</h1>
-<p class="lead">One board. Several specialist views. One move selected through preference aggregation.</p>
-<p>Chess Council explores how agents can propose moves, review each other's opinions, and reach a
-decision. On the same 20 Lichess puzzles, the GPT-4o mini council solved <strong>14</strong>,
-while a single general agent solved <strong>11</strong>. This report explains the evaluated
-configuration, its prompt-specialized agents, and what changed during the council's message round.</p>
+<p class="lead">Agents study a chess position, exchange their analysis, and work toward one move.</p>
+<p>Multi-Agent Chess AI explores how several AI agents can work together to choose a chess move.
+Its main focus is <strong>multi-agent orchestration and analysis exchange</strong>.
+A local Python program coordinates agents that use OpenAI GPT-4o mini through API calls.
+The experiment compares this system with a single general agent on the same Lichess puzzle
+positions. Stockfish evaluates the moves after each method has made its decision.</p>
+<p>Agent roles are based on groups of chess ideas. For example, the tactics agent studies
+forks, pins, and discovered attacks. It examines moves that may create these advantages
+from the current position. Other agents examine mating threats, material gains,
+defense, and endgame progress. They share short reasons and reviews before the system
+combines their preferences into a selected move.</p>
 
 <h2>1. Follow a position through the system</h2>
-<p>Both methods start with the same FEN, a text description of a chess position.
-The python-chess library enumerates legal moves and computes board facts.
-The baseline makes one direct choice. The council builds a shared candidate set,
-collects two rounds of candidate rankings, and combines the agents' top-choice preferences.</p>
+<p>The workflow starts from a position that could occur during a chess game.
+The python-chess library lists legal moves and calculates board facts.
+Specialist agents suggest moves under their own chess objectives.
+The system collects their proposals, shares peer reviews, and asks agents to reconsider
+their candidate rankings. A common selection rule then combines their top choices.
+The orchestrator controls this flow and records each stage.</p>
 <figure>{workflow()}<figcaption>Figure 1. The Chess Council workflow.
 Each council phase finishes before the next begins. The five model calls within a phase
 can run concurrently. The verifier uses local rules. Stockfish scores the selected moves afterward.</figcaption></figure>
@@ -352,16 +360,19 @@ Message    sender · recipient · candidate_move · stance · reason · confiden
 <h2>2. Specialist roles</h2>
 {table(["Role", "Question it studies"], [
     ["Forcing and mate", "Does this move create a check, forced reply, or mating threat?"],
-    ["Tactics", "Is there a fork, pin, skewer, or short combination?"],
+    ["Tactics", "Can a move create a fork, pin, skewer, discovered attack, or short combination?"],
     ["Material", "What is gained or lost after captures and exchanges?"],
     ["Position and defense", "Does the move improve coordination or leave a weakness?"],
     ["Endgame and promotion", "How does it affect king activity, pawn races, and conversion?"],
     ["Deterministic verifier", "How do the candidates score under the fixed board-feature rules?"],
 ])}
-<p>The five LLM specialists share GPT-4o mini. Their different prompts direct attention to
-different chess concerns. The role registry is fixed in code and uses reviewed Lichess theme
-identifiers. The chess symbols in this report illustrate the game. The agents' actual roles
-are the functional specialties in the table.</p>
+<p>A fork attacks multiple targets at once. A discovered attack occurs when moving one
+piece opens an attack by another. The agents study whether a move can create opportunities
+like these, while also considering possible risks.</p>
+<p>Each LLM specialist has a different role prompt, objective, and checklist.
+These definitions are stored in code and linked to relevant Lichess chess themes.
+The five specialists use the same GPT-4o mini model.
+The verifier uses local board-feature rules. Each agent may examine moves by any chess piece.</p>
 
 <h2>3. How a disagreement becomes one move</h2>
 <p>A fixed graph connects related roles, such as forcing–tactics, tactics–material,
@@ -386,7 +397,7 @@ Confidence is an agent's subjective score, so it should be read as an opinion.</
 are assembled from the fixed role registry. Each prompt includes the role's objective,
 reviewed rubric, and relevant chess themes. For example, the material prompt asks the
 agent to consider captures and likely recaptures. The tactics prompt asks it to examine
-motifs such as forks, pins, and skewers.</p>
+motifs such as forks, pins, skewers, and discovered attacks.</p>
 <p>The same role instructions are used when proposing moves and ranking candidates.
 The stage-specific user payload supplies the current board facts, candidate moves,
 proposal reasons, and available messages. This creates prompt-based specialization
