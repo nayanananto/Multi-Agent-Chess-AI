@@ -1,0 +1,1174 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "3R4/8/8/KB2b3/1p6/1P2k3/3p4/8 b - - 0 58",
+  "side_to_move": "black",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "e5c7",
+      "move_san": "Bc7+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.5773
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "e5c7",
+      "move_san": "Bc7+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.58675
+    },
+    {
+      "agent": "material",
+      "move_uci": "d2d1b",
+      "move_san": "d1=B",
+      "rationale": "promotes to bishop; destination has more attackers than defenders",
+      "confidence": 0.567675
+    },
+    {
+      "agent": "position",
+      "move_uci": "e3e4",
+      "move_san": "Ke4",
+      "rationale": "no deterministic forcing feature; positional claim is uncertain",
+      "confidence": 0.552625
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "d2d1b",
+      "move_san": "d1=B",
+      "rationale": "promotes to bishop; destination has more attackers than defenders",
+      "confidence": 0.6478600000000001
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "e5c7",
+      "move_san": "Bc7+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.59165
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "d2d1n",
+      "move_san": "d1=N",
+      "rationale": "Tactical safety-net: promotion",
+      "confidence": 0.8
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "d2d1q",
+      "move_san": "d1=Q",
+      "rationale": "Tactical safety-net: promotion",
+      "confidence": 0.8
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "d2d1r",
+      "move_san": "d1=R",
+      "rationale": "Tactical safety-net: promotion",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e5c7",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.5773,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm check."
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.6478600000000001,
+          "verdict": "neutral",
+          "reason": "Promotes to bishop; destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Tactical safety-net: promotion."
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Tactical safety-net: promotion."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Tactical safety-net: promotion."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.552625,
+          "verdict": "oppose",
+          "reason": "No deterministic forcing feature; positional claim is uncertain."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "e5c7",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.58675,
+          "verdict": "support",
+          "reason": "The move gives check, forcing a response from the opponent."
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to a queen puts pressure on the opponent and leads to potential tactical opportunities."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 3,
+          "utility": 0.75,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to a rook offers additional attacking options against the opponent's position."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 4,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to a knight could provide tactical forks, enhancing positional strength."
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 5,
+          "utility": 0.65,
+          "confidence": 0.6478600000000001,
+          "verdict": "support",
+          "reason": "Promotion to a bishop allows for control of key squares but does not create immediate threats."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 6,
+          "utility": 0.4,
+          "confidence": 0.552625,
+          "verdict": "oppose",
+          "reason": "This move lacks any forcing tactical motifs and does not create an immediate threat."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "d2d1b",
+          "rank": 1,
+          "utility": 0.2,
+          "confidence": 0.567675,
+          "verdict": "oppose",
+          "reason": "Promoting to a bishop on d1 appears strong, but the destination has more attackers than defenders, making it likely to be captured next."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 2,
+          "utility": 0.2,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotion to knight could provide tactical options, but the safety of the piece is uncertain due to potential captures."
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 3,
+          "utility": 0.2,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promoting to a queen also presents tactical opportunities with potential captures, but likewise uncertain protections at d1."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 4,
+          "utility": 0.2,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotion to rook primarily aims at tactical safety, though the same capture concerns exist here."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 5,
+          "utility": 0.1,
+          "confidence": 0.552625,
+          "verdict": "oppose",
+          "reason": "Moving the king to e4 does not provide further attacking options, and risks exposure to pawn moves."
+        },
+        {
+          "move_uci": "e5c7",
+          "rank": 6,
+          "utility": 0.4,
+          "confidence": 0.59165,
+          "verdict": "support",
+          "reason": "Moving the bishop to c7 gives check, forcing the opponent’s response, which can be a strong positional move."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e5c7",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.58675,
+          "verdict": "support",
+          "reason": "The move gives a check, forcing the opponent to respond and thus gains tempo."
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 2,
+          "utility": 0.64786,
+          "confidence": 0.6478600000000001,
+          "verdict": "neutral",
+          "reason": "Promotes to bishop; however, the destination is under attack while granting the opponent potential responses."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotes to knight, offering tactical options but maintaining uncertainty regarding safety due to possible responses from the opponent."
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotes to queen, creating tactical opportunities; still, there is some risk involved due to counterplay."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 5,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotes to rook, which introduces a powerful piece, yet creates potential tactical vulnerabilities in response."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.552625,
+          "verdict": "oppose",
+          "reason": "Moves the king to a central position; however, lacks immediate benefits and may expose to threats."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e5c7",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.5773,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm check, compelling Black to respond defensively."
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to queen provides tactical safety, creating substantial threat potential."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to knight offers tactical safety, threatening future check ideas."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to rook provides tactical safety with the potential to attack."
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.64786,
+          "verdict": "oppose",
+          "reason": "Promotion to bishop offers less immediate threat in comparison to other promotions."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.552625,
+          "verdict": "neutral",
+          "reason": "Positional claim is uncertain; no deterministically forcing features observed."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e5c7",
+          "rank": 1,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 2,
+          "utility": 0.37260000000000004,
+          "confidence": 0.5945900000000001,
+          "verdict": "oppose",
+          "reason": "promotes to bishop; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 3,
+          "utility": 0.37260000000000004,
+          "confidence": 0.5945900000000001,
+          "verdict": "oppose",
+          "reason": "promotes to knight; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 4,
+          "utility": 0.37260000000000004,
+          "confidence": 0.5945900000000001,
+          "verdict": "oppose",
+          "reason": "promotes to queen; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 5,
+          "utility": 0.37260000000000004,
+          "confidence": 0.5945900000000001,
+          "verdict": "oppose",
+          "reason": "promotes to rook; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 6,
+          "utility": 0.29100000000000004,
+          "confidence": 0.62315,
+          "verdict": "oppose",
+          "reason": "no deterministic forcing feature; positional claim is uncertain"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "e5c7",
+      "stance": "support",
+      "reason": "The move gives check, forcing a response from the opponent.",
+      "confidence": 0.58675,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "e5c7",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check",
+      "confidence": 0.59165,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "e5c7",
+      "stance": "support",
+      "reason": "Deterministic facts confirm check.",
+      "confidence": 0.5773,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "e5c7",
+      "stance": "support",
+      "reason": "Moving the bishop to c7 gives check, forcing the opponent’s response, which can be a strong positional move.",
+      "confidence": 0.59165,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "e5c7",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check",
+      "confidence": 0.59165,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "d2d1b",
+      "stance": "oppose",
+      "reason": "Promotion to bishop offers less immediate threat in comparison to other promotions.",
+      "confidence": 0.64786,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "d2d1b",
+      "stance": "neutral",
+      "reason": "Promotes to bishop; however, the destination is under attack while granting the opponent potential responses.",
+      "confidence": 0.6478600000000001,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "d2d1b",
+      "stance": "support",
+      "reason": "Promotion to a bishop allows for control of key squares but does not create immediate threats.",
+      "confidence": 0.6478600000000001,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "e3e4",
+      "stance": "neutral",
+      "reason": "Positional claim is uncertain; no deterministically forcing features observed.",
+      "confidence": 0.552625,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "e3e4",
+      "stance": "oppose",
+      "reason": "Moving the king to e4 does not provide further attacking options, and risks exposure to pawn moves.",
+      "confidence": 0.552625,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "d2d1b",
+      "stance": "neutral",
+      "reason": "Promotes to bishop; however, the destination is under attack while granting the opponent potential responses.",
+      "confidence": 0.6478600000000001,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "e5c7",
+      "stance": "support",
+      "reason": "Deterministic facts confirm check.",
+      "confidence": 0.5773,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e5c7",
+          "rank": 1,
+          "utility": 0.587,
+          "confidence": 0.5773,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm check, forcing a response from the opponent."
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to queen offers significant tactical advantages and potential check, though not immediate."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to knight offers tactical safety and options for the next move."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to rook provides strong attacking potential without immediate threats."
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 5,
+          "utility": 0.647,
+          "confidence": 0.6479,
+          "verdict": "neutral",
+          "reason": "Promotion to bishop offers control but is less immediate than the other promotions."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 6,
+          "utility": 0.552,
+          "confidence": 0.552625,
+          "verdict": "neutral",
+          "reason": "Moving the king does not facilitate further threats nor offers advantageous positions."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d2d1b",
+          "rank": 1,
+          "utility": 0.6,
+          "confidence": 0.64786,
+          "verdict": "neutral",
+          "reason": "Promotes to bishop; however, the destination is under attack while granting the opponent potential responses."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 2,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotion to knight offers tactical options; however, it does not create immediate threats."
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 3,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotion to queen provides significant power but still allows the opponent to react."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 4,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotion to rook maintains some control; however, opponent responses are still possible."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 5,
+          "utility": 0.3,
+          "confidence": 0.552625,
+          "verdict": "oppose",
+          "reason": "Moving the king does not provide further attacking options, and risks exposure to pawn moves."
+        },
+        {
+          "move_uci": "e5c7",
+          "rank": 6,
+          "utility": 0.7,
+          "confidence": 0.59165,
+          "verdict": "support",
+          "reason": "Moves the bishop to c7, giving check and forcing a response from the opponent."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "d2d1b",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.64786,
+          "verdict": "oppose",
+          "reason": "Promotion to bishop offers less immediate threat compared to other promotions."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotion to knight provides tactical safety net without significant direct threats."
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 3,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotion to queen offers strong tactical advantages potentially not immediately visible."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 4,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Promotion to rook provides tactical flexibility but does not lead to immediate material gain."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.552625,
+          "verdict": "oppose",
+          "reason": "Moving the king to e4 does not offer attacking options and risks exposure to pawn moves."
+        },
+        {
+          "move_uci": "e5c7",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.59165,
+          "verdict": "support",
+          "reason": "Bishop moving to c7 gives check, forcing a response from the opponent."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "d2d1q",
+          "rank": 1,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to queen offers powerful threats and potential control of the board."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 2,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to rook helps maintain pressure while also offering tactical options."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 3,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to knight provides flexibility and potential tactical safety."
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 4,
+          "utility": 0.6,
+          "confidence": 0.64786,
+          "verdict": "neutral",
+          "reason": "Promotes to bishop, but the destination is under attack while granting the opponent potential responses."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 5,
+          "utility": 0.3,
+          "confidence": 0.552625,
+          "verdict": "oppose",
+          "reason": "Moving the king to e4 does not provide further attacking options, and risks exposure to pawn moves."
+        },
+        {
+          "move_uci": "e5c7",
+          "rank": 6,
+          "utility": 0.4,
+          "confidence": 0.59165,
+          "verdict": "support",
+          "reason": "Moving the bishop to c7 gives check, forcing the opponent’s response."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "d2d1q",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to a queen provides the most immediate control and threat, significantly increasing winning chances."
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to a knight can create tactical opportunities, though typically less effective than queen."
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Promotion to a rook maintains pressure, but does not create immediate winning threats compared to a queen."
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.64786,
+          "verdict": "oppose",
+          "reason": "Promotion to a bishop is less effective compared to other promotions; it does not exert immediate pressure."
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 5,
+          "utility": 0.4,
+          "confidence": 0.552625,
+          "verdict": "neutral",
+          "reason": "Moving the king to e4 does not create immediate threats and may expose it to opposing pawn movements."
+        },
+        {
+          "move_uci": "e5c7",
+          "rank": 6,
+          "utility": 0.5,
+          "confidence": 0.58675,
+          "verdict": "neutral",
+          "reason": "The move gives check but does not provide a decisive advantage; opponent has responses that can neutralize the threat."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e5c7",
+          "rank": 1,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "d2d1b",
+          "rank": 2,
+          "utility": 0.37260000000000004,
+          "confidence": 0.5945900000000001,
+          "verdict": "oppose",
+          "reason": "promotes to bishop; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "d2d1n",
+          "rank": 3,
+          "utility": 0.37260000000000004,
+          "confidence": 0.5945900000000001,
+          "verdict": "oppose",
+          "reason": "promotes to knight; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "d2d1q",
+          "rank": 4,
+          "utility": 0.37260000000000004,
+          "confidence": 0.5945900000000001,
+          "verdict": "oppose",
+          "reason": "promotes to queen; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "d2d1r",
+          "rank": 5,
+          "utility": 0.37260000000000004,
+          "confidence": 0.5945900000000001,
+          "verdict": "oppose",
+          "reason": "promotes to rook; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "e3e4",
+          "rank": 6,
+          "utility": 0.29100000000000004,
+          "confidence": 0.62315,
+          "verdict": "oppose",
+          "reason": "no deterministic forcing feature; positional claim is uncertain"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "d2d1q",
+    "method": "public_tiebreak",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "e5c7",
+      "tactics": "d2d1b",
+      "material": "d2d1b",
+      "position": "d2d1q",
+      "endgame": "d2d1q",
+      "verifier": "e5c7"
+    },
+    "vote_counts": {
+      "d2d1q": 3,
+      "d2d1n": 3
+    },
+    "borda_scores": {
+      "e5c7": 8.961187500000001,
+      "d2d1q": 20.797295,
+      "d2d1n": 19.7959425,
+      "d2d1r": 13.2486475,
+      "d2d1b": 17.274075000000003,
+      "e3e4": 3.552625
+    },
+    "runoff_candidates": [
+      "d2d1q",
+      "d2d1n"
+    ],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "d2d1q",
+  "selected_move_san": "d1=Q",
+  "resulting_fen": "3R4/8/8/KB2b3/1p6/1P2k3/8/3q4 w - - 0 59",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e5c7",
+    "best_score_cp": 590,
+    "selected_score_cp": -445,
+    "centipawn_loss": 1035,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:39:58.504267+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 6,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "e5c7",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 3,
+    "tactical_safety_moves": [
+      "d2d1n",
+      "d2d1q",
+      "d2d1r"
+    ],
+    "initial_vote_counts": {
+      "e5c7": 5,
+      "d2d1b": 1
+    },
+    "final_vote_counts": {
+      "e5c7": 2,
+      "d2d1b": 2,
+      "d2d1q": 2
+    },
+    "initial_agreement": 0.8333333333333334,
+    "final_agreement": 0.3333333333333333,
+    "agreement_delta": -0.5,
+    "initial_vote_entropy": 0.6500224216483541,
+    "final_vote_entropy": 1.0,
+    "changed_agents": [
+      "endgame",
+      "position",
+      "tactics"
+    ],
+    "vote_change_count": 3,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 3475,
+      "invalid_json_count": 0,
+      "prompt_tokens": 51837,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 18.599444399995264
+  }
+}

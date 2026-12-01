@@ -1,0 +1,30 @@
+{
+  "signature": "75d91bec5bccc273af0eb53c4ffe5a5996017d8f503beec8a223c85beb45a144",
+  "id": "000Zo",
+  "fen": "4r3/1k6/pp3P2/1b5p/3R1p2/P1R2P2/1P4PP/6K1 b - - 0 35",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "e8e1",
+    "reason": "This move puts the opponent in check, forcing them to react. Since the rook moves to e1, it gives a direct check while also maintaining the potential of controlling the e-file for future threats. The opponent has limited responses, which increases the pressure.",
+    "confidence": 0.9
+  },
+  "runtime_seconds": 2.649136699998053,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 5080,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 70,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e8e1",
+    "best_score_cp": 99998,
+    "selected_score_cp": 99999,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  }
+}

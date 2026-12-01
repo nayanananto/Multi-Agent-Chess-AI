@@ -1,0 +1,30 @@
+{
+  "signature": "ac6195f103b85b924f49dbd4fe1a0536cbf6d7560b32fa3af3c30a46c61398c6",
+  "id": "000aY",
+  "fen": "r4rk1/pp2Bppp/2n1b3/q1pp4/8/P1Q2NP1/1PP1PP1P/2KR3R b - - 1 15",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "a5c3",
+    "reason": "Capturing the opponent's queen is a significant material gain and can lead to a favorable position for Black.",
+    "confidence": 0.9
+  },
+  "runtime_seconds": 1.6015431999985594,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 7465,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 40,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "a5c3",
+    "best_score_cp": 546,
+    "selected_score_cp": 577,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  }
+}

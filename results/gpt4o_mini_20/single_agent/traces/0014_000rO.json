@@ -1,0 +1,30 @@
+{
+  "signature": "23692fbbc5d4c84d0044f4d997ea19445c9c231404241191e385b99573c56528",
+  "id": "000rO",
+  "fen": "3R4/8/8/KB2b3/1p6/1P2k3/3p4/8 b - - 0 58",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "e5c7",
+    "reason": "This move puts the white king in check, forcing it to move and limiting the opponent's options significantly. It also positions the black bishop optimally for future attacks.",
+    "confidence": 0.9
+  },
+  "runtime_seconds": 1.4944942000001902,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 4147,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 52,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e5c7",
+    "best_score_cp": 590,
+    "selected_score_cp": 588,
+    "centipawn_loss": 2,
+    "depth": 14,
+    "error": null
+  }
+}

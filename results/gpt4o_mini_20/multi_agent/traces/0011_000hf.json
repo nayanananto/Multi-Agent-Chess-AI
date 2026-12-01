@@ -1,0 +1,1057 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "r1bq3r/pp1nbkp1/2p1p2p/8/2BP4/1PN3P1/P3QP1P/3R1RK1 w - - 0 20",
+  "side_to_move": "white",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "e2e6",
+      "move_san": "Qxe6+",
+      "rationale": "This move gives an immediate check to Black, forcing a response. Black has limited replies: either move the king or capture the queen. This creates potential to further attack or lead to mate sequences, consistent with finding forcing moves.",
+      "confidence": 0.9
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "c4e6",
+      "move_san": "Bxe6+",
+      "rationale": "deterministic facts confirm check; captures pawn; destination has at least as many defenders as attackers",
+      "confidence": 0.5822
+    },
+    {
+      "agent": "material",
+      "move_uci": "c4e6",
+      "move_san": "Bxe6+",
+      "rationale": "deterministic facts confirm check; captures pawn; destination has at least as many defenders as attackers",
+      "confidence": 0.6165777777777778
+    },
+    {
+      "agent": "position",
+      "move_uci": "c3e4",
+      "move_san": "Ne4",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.5517500000000001
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "c3e4",
+      "move_san": "Ne4",
+      "rationale": "destination has at least as many defenders as attackers; endgame specialty has limited phase relevance",
+      "confidence": 0.6256
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "e2f3",
+      "move_san": "Qf3+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.59165
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "e2h5",
+      "move_san": "Qh5+",
+      "rationale": "Tactical safety-net: forcing check",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives an immediate check to Black, forcing a response. Black has limited replies: either move the king or capture the queen, opening potential for further attacks or mate sequences."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 0.5822,
+          "confidence": 0.5822,
+          "verdict": "neutral",
+          "reason": "Deterministic facts confirm check; captures a pawn; the destination has an equal number of defenders and attackers."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 3,
+          "utility": 0.59165,
+          "confidence": 0.59165,
+          "verdict": "neutral",
+          "reason": "Deterministic facts confirm check, providing a forcing move but with limited follow-up."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing check that requires Black to respond, maintaining pressure."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.5517500000000001,
+          "confidence": 0.5517500000000001,
+          "verdict": "oppose",
+          "reason": "While capturing the square with the knight offers some control, it does not provide a forcing check or immediate threat."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives immediate check, forcing a response. Black's limited replies increase potential for follow-up checks."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.5822,
+          "verdict": "support",
+          "reason": "Deterministic check with a capture of the pawn. However, destination has as many defenders as attackers. Need careful follow-up."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forces a check on Black with multiple possible responses; creates tactical pressure."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.59165,
+          "verdict": "neutral",
+          "reason": "Delivers a check but seems less forcing with no immediate follow-up threats."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.4,
+          "confidence": 0.55175,
+          "verdict": "oppose",
+          "reason": "Positioning move with defenders equal to attackers, offering less tactical advantage."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "The move captures a pawn, gives check, and forces a response from Black. This creates tactical pressure as Black has limited options, supporting a strong forcing move."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.5822,
+          "verdict": "support",
+          "reason": "The move captures a pawn and gives check. Though the destination has equal defenders and attackers, the check creates immediate tactical pressure."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.59165,
+          "verdict": "neutral",
+          "reason": "This move gives check but does not capture material. The destination is well defended, maintaining the status quo without significant material gain or loss."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "This move also results in check, maintaining tactical pressure, but similarly does not capture any material."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.55175,
+          "verdict": "oppose",
+          "reason": "This move does not result in a capture or check. While it is safely positioned, it does not enhance tactical pressure and offers no immediate material gain."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives an immediate check to Black, forcing a response, and leads to potential tactical follow-ups."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 0.9,
+          "confidence": 0.5822,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm check; captures a pawn at e6, although Black's defenders equal attackers."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forcing move with check that requires a response from Black, maintaining pressure."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 4,
+          "utility": 0.7,
+          "confidence": 0.59165,
+          "verdict": "neutral",
+          "reason": "Checks Black without capturing; defenses at f3 provide safety but less immediate pressure."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.6,
+          "confidence": 0.55175,
+          "verdict": "oppose",
+          "reason": "While this move is cautious and maintains positional strength, it does not pressure Black or take advantage of the checking opportunities available."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives an immediate check to Black, forcing a response. Black has limited replies, leading to potential further attacks or mate sequences."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 0.5822,
+          "confidence": 0.5822,
+          "verdict": "neutral",
+          "reason": "Deterministic facts confirm check and captures a pawn; however, the destination has equal defenders and attackers."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 3,
+          "utility": 0.59165,
+          "confidence": 0.59165,
+          "verdict": "neutral",
+          "reason": "Deterministic facts confirm check."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Tactical safety-net: forcing check."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.55175,
+          "confidence": 0.55175,
+          "verdict": "oppose",
+          "reason": "Destination has at least as many defenders as attackers, but this move is less forcing in terms of immediate threats."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e2f3",
+          "rank": 1,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 2,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 3,
+          "utility": 0.3767111111111111,
+          "confidence": 0.5931511111111112,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; captures pawn; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "e2e6",
+          "rank": 4,
+          "utility": 0.3767111111111111,
+          "confidence": 0.5931511111111112,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; captures pawn; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.32400000000000007,
+          "confidence": 0.6116,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "e2e6",
+      "stance": "support",
+      "reason": "This move gives immediate check, forcing a response. Black's limited replies increase potential for follow-up checks.",
+      "confidence": 0.9,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "e2e6",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check; captures pawn; destination has at least as many defenders as attackers",
+      "confidence": 0.5931511111111112,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "c4e6",
+      "stance": "neutral",
+      "reason": "Deterministic facts confirm check; captures a pawn; the destination has an equal number of defenders and attackers.",
+      "confidence": 0.5822,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "c4e6",
+      "stance": "support",
+      "reason": "The move captures a pawn and gives check. Though the destination has equal defenders and attackers, the check creates immediate tactical pressure.",
+      "confidence": 0.5822,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "c4e6",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check; captures pawn; destination has at least as many defenders as attackers",
+      "confidence": 0.5931511111111112,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "c4e6",
+      "stance": "neutral",
+      "reason": "Deterministic facts confirm check and captures a pawn; however, the destination has equal defenders and attackers.",
+      "confidence": 0.5822,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "c4e6",
+      "stance": "support",
+      "reason": "Deterministic facts confirm check; captures a pawn at e6, although Black's defenders equal attackers.",
+      "confidence": 0.5822,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "c4e6",
+      "stance": "support",
+      "reason": "Deterministic check with a capture of the pawn. However, destination has as many defenders as attackers. Need careful follow-up.",
+      "confidence": 0.5822,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "c3e4",
+      "stance": "oppose",
+      "reason": "Destination has at least as many defenders as attackers, but this move is less forcing in terms of immediate threats.",
+      "confidence": 0.55175,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "c3e4",
+      "stance": "oppose",
+      "reason": "This move does not result in a capture or check. While it is safely positioned, it does not enhance tactical pressure and offers no immediate material gain.",
+      "confidence": 0.55175,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "c3e4",
+      "stance": "oppose",
+      "reason": "While this move is cautious and maintains positional strength, it does not pressure Black or take advantage of the checking opportunities available.",
+      "confidence": 0.55175,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "e2f3",
+      "stance": "neutral",
+      "reason": "Deterministic facts confirm check, providing a forcing move but with limited follow-up.",
+      "confidence": 0.59165,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives immediate check, forcing Black to respond."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 0.5822,
+          "confidence": 0.5822,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm check while capturing a pawn, creating tactical pressure."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 3,
+          "utility": 0.59165,
+          "confidence": 0.59165,
+          "verdict": "neutral",
+          "reason": "This move gives check but with limited follow-up potential."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Tactical safety-net; forcing check but lacks immediate follow-up beyond the check."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.55175,
+          "confidence": 0.55175,
+          "verdict": "oppose",
+          "reason": "This move does not result in a check or capture, offering no immediate tactical pressure."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move delivers an immediate check to Black, forcing a response with limited legal replies."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.5822,
+          "verdict": "support",
+          "reason": "This move captures a pawn and checks the king; however, the destination has an equal number of defenders to attackers."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 3,
+          "utility": 0.6,
+          "confidence": 0.59165,
+          "verdict": "neutral",
+          "reason": "This move checks the Black king, but has limited follow-up options and offers no material gain."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "This move checks the king and restricts its mobility, but may not lead to an immediate tactical advantage."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.3,
+          "confidence": 0.55175,
+          "verdict": "oppose",
+          "reason": "This move does not create a threat or gain material; it simply emphasizes positional strength without immediate tactical follow-up."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "c3e4",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.55175,
+          "verdict": "oppose",
+          "reason": "This move does not result in a capture or check. While it is safely positioned, it does not enhance tactical pressure and offers no immediate material gain."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.5822,
+          "verdict": "support",
+          "reason": "This move captures a pawn and gives check. Though the destination has equal defenders and attackers, the check creates immediate tactical pressure."
+        },
+        {
+          "move_uci": "e2e6",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives an immediate check to Black, forcing a response. Black has limited replies: either move the king or capture the queen."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.59165,
+          "verdict": "neutral",
+          "reason": "Deterministic facts confirm check, providing a forcing move but with limited follow-up."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "This move offers a forcing check to Black, creating tactical pressure but with limited follow-up options."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives an immediate check to Black, leading to forced responses. Black's options are limited, enhancing the potential for follow-up attacks."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move provides a check, compelling a response from Black. It maintains tactical pressure while creating room for potential follow-up moves."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 3,
+          "utility": 0.4,
+          "confidence": 0.59,
+          "verdict": "neutral",
+          "reason": "This move gives check, but follows limited follow-up options. While it forces a response, the tactical pressure is less significant compared to more forcing moves."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 4,
+          "utility": 0.3,
+          "confidence": 0.58,
+          "verdict": "support",
+          "reason": "This move captures a pawn and gives check, creating immediate tactical pressure. Although the destination has equal defenders and attackers, the check warrants tactical consideration."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.1,
+          "confidence": 0.55,
+          "verdict": "neutral",
+          "reason": "This move does not create immediate threats or capture material. While it maintains solid positioning for the knight, it does not increase tactical pressure on Black."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e2e6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "support",
+          "reason": "This move gives a check, forcing a response from Black. Black has limited replies, which increases pressure on their position."
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "support",
+          "reason": "This move captures a pawn and delivers check. Although the destination has equal defenders and attackers, the check creates immediate tactical pressure."
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "neutral",
+          "reason": "This move gives check and forces a response. However, it may not provide significant follow-up opportunities compared to other checks."
+        },
+        {
+          "move_uci": "e2f3",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "neutral",
+          "reason": "This move also gives check but does not create immediate material gain or pressure on Black's position."
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "oppose",
+          "reason": "While this move maintains positional strength, it does not pressure Black or take advantage of available checks."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e2f3",
+          "rank": 1,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "e2h5",
+          "rank": 2,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "c4e6",
+          "rank": 3,
+          "utility": 0.3767111111111111,
+          "confidence": 0.5931511111111112,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; captures pawn; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "e2e6",
+          "rank": 4,
+          "utility": 0.3767111111111111,
+          "confidence": 0.5931511111111112,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; captures pawn; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "c3e4",
+          "rank": 5,
+          "utility": 0.32400000000000007,
+          "confidence": 0.6116,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "e2e6",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "e2e6",
+      "tactics": "e2e6",
+      "material": "c3e4",
+      "position": "e2e6",
+      "endgame": "e2e6",
+      "verifier": "e2f3"
+    },
+    "vote_counts": {
+      "e2e6": 4,
+      "c3e4": 1,
+      "e2f3": 1
+    },
+    "borda_scores": {
+      "e2e6": 17.548287777777777,
+      "c4e6": 13.001525555555556,
+      "e2f3": 10.6262125,
+      "e2h5": 8.943737500000001,
+      "c3e4": 3.55175
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "e2e6",
+  "selected_move_san": "Qxe6+",
+  "resulting_fen": "r1bq3r/pp1nbkp1/2p1Q2p/8/2BP4/1PN3P1/P4P1P/3R1RK1 b - - 0 20",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e2e6",
+    "best_score_cp": 99998,
+    "selected_score_cp": 99999,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:39:19.514071+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 5,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "e2e6",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 1,
+    "tactical_safety_moves": [
+      "e2h5"
+    ],
+    "initial_vote_counts": {
+      "e2e6": 5,
+      "e2f3": 1
+    },
+    "final_vote_counts": {
+      "e2e6": 4,
+      "c3e4": 1,
+      "e2f3": 1
+    },
+    "initial_agreement": 0.8333333333333334,
+    "final_agreement": 0.6666666666666666,
+    "agreement_delta": -0.16666666666666674,
+    "initial_vote_entropy": 0.6500224216483541,
+    "final_vote_entropy": 0.7896900821428475,
+    "changed_agents": [
+      "material"
+    ],
+    "vote_change_count": 1,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 4608,
+      "completion_tokens": 3222,
+      "invalid_json_count": 0,
+      "prompt_tokens": 68367,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 15.266131399999722
+  }
+}

@@ -1,0 +1,756 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "2Q2bk1/5p1p/p5p1/2p3P1/4B3/7P/qPr2P2/2K4R w - - 0 33",
+  "side_to_move": "white",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "e4c2",
+      "move_san": "Bxc2",
+      "rationale": "Capturing the rook at c2 is essential for material gain and limits the opponent's options. This move does not check the king but improves White's position significantly by eliminating a critical piece.",
+      "confidence": 0.8
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "c1c2",
+      "move_san": "Kxc2",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.6095
+    },
+    {
+      "agent": "material",
+      "move_uci": "c1c2",
+      "move_san": "Kxc2",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.566138888888889
+    },
+    {
+      "agent": "position",
+      "move_uci": "c1c2",
+      "move_san": "Kxc2",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.5941388888888889
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "c1c2",
+      "move_san": "Kxc2",
+      "rationale": "captures rook; destination has at least as many defenders as attackers; endgame specialty has limited phase relevance",
+      "confidence": 0.6162666666666667
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "c1c2",
+      "move_san": "Kxc2",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.5956555555555556
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e4c2",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures the rook at c2, gaining material advantage. This move does not check the opponent's king, but it significantly improves White's position by eliminating a critical piece."
+        },
+        {
+          "move_uci": "c1c2",
+          "rank": 2,
+          "utility": 0.6095,
+          "confidence": 0.6095,
+          "verdict": "neutral",
+          "reason": "Captures the rook at c2; the destination has at least as many defenders as attackers. This move also does not check the opponent's king."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "c1c2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.6095,
+          "verdict": "support",
+          "reason": "Captures the rook on c2, which is a high-value target, significantly improving material balance. Destination has equal defenders and attackers, and this move has a clear follow-up."
+        },
+        {
+          "move_uci": "e4c2",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Also captures the rook on c2, removing a critical piece from the opponent. This move does not involve any tactical intricacies but directly improves White's position through material gain."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "c1c2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.566,
+          "verdict": "support",
+          "reason": "Captures a rook (value 5.0) and the destination has at least as many defenders as attackers; however, it does not provide a concrete compensation for the check that follows."
+        },
+        {
+          "move_uci": "e4c2",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a rook at c2, securing stable material gain while also limiting the opponent's options."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e4c2",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the rook at c2 improves coordination by removing a critical opponent piece and increases White's material advantage."
+        },
+        {
+          "move_uci": "c1c2",
+          "rank": 2,
+          "utility": 0.6,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Capturing the rook with Kxc2 also improves material advantage, but the move does not improve coordination as effectively as Bxc2."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e4c2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the rook at c2 improves material advantage and limits opponent's options."
+        },
+        {
+          "move_uci": "c1c2",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.6095,
+          "verdict": "neutral",
+          "reason": "While this also captures the rook, the backup of a captured piece may not lead to better positioning."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "c1c2",
+          "rank": 1,
+          "utility": 0.3695555555555556,
+          "confidence": 0.5956555555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "e4c2",
+          "rank": 2,
+          "utility": 0.3695555555555556,
+          "confidence": 0.5956555555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has at least as many defenders as attackers"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "e4c2",
+      "stance": "support",
+      "reason": "Also captures the rook on c2, removing a critical piece from the opponent. This move does not involve any tactical intricacies but directly improves White's position through material gain.",
+      "confidence": 0.8,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "e4c2",
+      "stance": "oppose",
+      "reason": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.5956555555555556,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "c1c2",
+      "stance": "neutral",
+      "reason": "Captures the rook at c2; the destination has at least as many defenders as attackers. This move also does not check the opponent's king.",
+      "confidence": 0.6095,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "c1c2",
+      "stance": "support",
+      "reason": "Captures a rook (value 5.0) and the destination has at least as many defenders as attackers; however, it does not provide a concrete compensation for the check that follows.",
+      "confidence": 0.566,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "c1c2",
+      "stance": "oppose",
+      "reason": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.5956555555555556,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "c1c2",
+      "stance": "neutral",
+      "reason": "While this also captures the rook, the backup of a captured piece may not lead to better positioning.",
+      "confidence": 0.6095,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "c1c2",
+      "stance": "neutral",
+      "reason": "Capturing the rook with Kxc2 also improves material advantage, but the move does not improve coordination as effectively as Bxc2.",
+      "confidence": 0.6,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "c1c2",
+      "stance": "support",
+      "reason": "Captures the rook on c2, which is a high-value target, significantly improving material balance. Destination has equal defenders and attackers, and this move has a clear follow-up.",
+      "confidence": 0.6095,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "c1c2",
+      "stance": "neutral",
+      "reason": "While this also captures the rook, the backup of a captured piece may not lead to better positioning.",
+      "confidence": 0.6095,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "c1c2",
+      "stance": "support",
+      "reason": "Captures a rook (value 5.0) and the destination has at least as many defenders as attackers; however, it does not provide a concrete compensation for the check that follows.",
+      "confidence": 0.566,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "c1c2",
+      "stance": "neutral",
+      "reason": "Capturing the rook with Kxc2 also improves material advantage, but the move does not improve coordination as effectively as Bxc2.",
+      "confidence": 0.6,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "c1c2",
+      "stance": "neutral",
+      "reason": "Captures the rook at c2; the destination has at least as many defenders as attackers. This move also does not check the opponent's king.",
+      "confidence": 0.6095,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e4c2",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the rook at c2, which is critical for material gain and hinders the opponent's options, despite not giving check."
+        },
+        {
+          "move_uci": "c1c2",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.6095,
+          "verdict": "neutral",
+          "reason": "Captures the rook at c2; while it retains material advantage, it does not improve coordination as effectively as the alternative."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "c1c2",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the rook at c2, significantly improving White's material position. The destination has equal defenders and attackers, with a clear follow-up."
+        },
+        {
+          "move_uci": "e4c2",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Also captures the rook on c2, maintaining material advantage; however, it does not impact the check situation immediately."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "c1c2",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.566,
+          "verdict": "support",
+          "reason": "Captures the rook at c2 (value 5.0); however, the move allows the opponent to check the king, which could lead to complications."
+        },
+        {
+          "move_uci": "e4c2",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "support",
+          "reason": "Captures the rook at c2 (value 5.0) and seems to provide a similar material gain, but does not pose a direct threat to the king."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e4c2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the rook at c2 improves material balance significantly and limits the opponent's options without giving check. This move enhances coordination as it also reduces the opponent's threats."
+        },
+        {
+          "move_uci": "c1c2",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.6,
+          "verdict": "support",
+          "reason": "Capturing the rook with Kxc2 maintains material advantage, but does not improve coordination compared to Bxc2. While it's a good move, it may not be optimal in terms of position and safety."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e4c2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the rook on c2, significantly improving material balance while limiting the opponent's options."
+        },
+        {
+          "move_uci": "c1c2",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.6095,
+          "verdict": "neutral",
+          "reason": "Captures the rook at c2, improving material advantage, but does not optimize positioning as effectively as Bxc2."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "c1c2",
+          "rank": 1,
+          "utility": 0.3695555555555556,
+          "confidence": 0.5956555555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "e4c2",
+          "rank": 2,
+          "utility": 0.3695555555555556,
+          "confidence": 0.5956555555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has at least as many defenders as attackers"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "e4c2",
+    "method": "public_tiebreak",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "e4c2",
+      "tactics": "c1c2",
+      "material": "c1c2",
+      "position": "e4c2",
+      "endgame": "e4c2",
+      "verifier": "c1c2"
+    },
+    "vote_counts": {
+      "e4c2": 3,
+      "c1c2": 3
+    },
+    "borda_scores": {
+      "e4c2": 2.8499999999999996,
+      "c1c2": 2.740413888888889
+    },
+    "runoff_candidates": [
+      "e4c2",
+      "c1c2"
+    ],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "e4c2",
+  "selected_move_san": "Bxc2",
+  "resulting_fen": "2Q2bk1/5p1p/p5p1/2p3P1/8/7P/qPB2P2/2K4R b - - 0 33",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e4c2",
+    "best_score_cp": 404,
+    "selected_score_cp": 432,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:33:42.212281+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 2,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "e4c2",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 0,
+    "tactical_safety_moves": [],
+    "initial_vote_counts": {
+      "e4c2": 3,
+      "c1c2": 3
+    },
+    "final_vote_counts": {
+      "e4c2": 3,
+      "c1c2": 3
+    },
+    "initial_agreement": 0.5,
+    "final_agreement": 0.5,
+    "agreement_delta": 0.0,
+    "initial_vote_entropy": 1.0,
+    "final_vote_entropy": 1.0,
+    "changed_agents": [],
+    "vote_change_count": 0,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 1725,
+      "invalid_json_count": 0,
+      "prompt_tokens": 26267,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 9.037235200004943
+  }
+}

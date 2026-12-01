@@ -1,0 +1,854 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "8/8/4k1p1/2KpP2P/5P2/8/8/8 b - - 0 53",
+  "side_to_move": "black",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "g6g5",
+      "move_san": "g5",
+      "rationale": "Advancing the pawn to g5 restricts the opponent's options without immediate check, maintaining pressure.",
+      "confidence": 0.8
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "g6h5",
+      "move_san": "gxh5",
+      "rationale": "captures pawn",
+      "confidence": 0.64275
+    },
+    {
+      "agent": "material",
+      "move_uci": "g6h5",
+      "move_san": "gxh5",
+      "rationale": "captures pawn",
+      "confidence": 0.6199027777777778
+    },
+    {
+      "agent": "position",
+      "move_uci": "g6h5",
+      "move_san": "gxh5",
+      "rationale": "Captures the opponent's pawn, creating a more favorable pawn structure and reducing the opponent's mobility. This move enhances the black position by simplifying the pawn structure while also considering long-term advantages.",
+      "confidence": 0.8
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "e6f5",
+      "move_san": "Kf5",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.5696
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "e6f5",
+      "move_san": "Kf5",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.6151
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "g6g5",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Advancing the pawn to g5 restricts the opponent's options without immediate check, maintaining pressure."
+        },
+        {
+          "move_uci": "g6h5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures the opponent's pawn, creating a more favorable pawn structure and reducing the opponent's mobility."
+        },
+        {
+          "move_uci": "e6f5",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Maintaining presence on the board but does not create immediate threats."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "g6h5",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures an opponent's pawn, simplifying the position and improving Black's pawn structure."
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Advancing the pawn to g5 restricts the opponent's options and maintains pressure on the position."
+        },
+        {
+          "move_uci": "e6f5",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.5696,
+          "verdict": "neutral",
+          "reason": "King move to f5 does not create concrete threats, and the destination has equal defenders and attackers."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "g6h5",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.6199,
+          "verdict": "support",
+          "reason": "Captures a pawn, creating a more favorable pawn structure and reducing the opponent's mobility."
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Advances the pawn to g5, which restricts opponent's options without immediate check, but does not directly capture material."
+        },
+        {
+          "move_uci": "e6f5",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.5696,
+          "verdict": "oppose",
+          "reason": "Moves to f5, but destination has at least as many defenders as attackers, leading to no material gain or direct advantage."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e6f5",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.5696,
+          "verdict": "neutral",
+          "reason": "Moving the king to f5 maintains position while ensuring safety. The destination has equal defenders and attackers, preserving the king's role without creating weaknesses."
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Advancing the pawn to g5 restricts the opponent's options, maintaining pressure without any immediate risk. This move enhances mobility for black."
+        },
+        {
+          "move_uci": "g6h5",
+          "rank": 3,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "oppose",
+          "reason": "Capturing the pawn on h5 simplifies the position but opens up the f-file for the opponent's king. While it improves pawn structure, it may not sustain long-term safety."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "g6g5",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Advancing the pawn to g5 restricts the opponent's options without immediate check, maintaining pressure."
+        },
+        {
+          "move_uci": "g6h5",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures the opponent's pawn, creating a more favorable pawn structure and reducing the opponent's mobility."
+        },
+        {
+          "move_uci": "e6f5",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.5696,
+          "verdict": "oppose",
+          "reason": "Moves the king to f5 where it has at least as many defenders as attackers, but does not advance the promotion race effectively."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e6f5",
+          "rank": 1,
+          "utility": 0.31400000000000006,
+          "confidence": 0.6151,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "g6h5",
+          "rank": 2,
+          "utility": 0.2921111111111111,
+          "confidence": 0.6227611111111111,
+          "verdict": "oppose",
+          "reason": "captures pawn"
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 3,
+          "utility": 0.23260000000000003,
+          "confidence": 0.64359,
+          "verdict": "oppose",
+          "reason": "destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "g6g5",
+      "stance": "support",
+      "reason": "Advancing the pawn to g5 restricts the opponent's options and maintains pressure on the position.",
+      "confidence": 0.8,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "g6g5",
+      "stance": "oppose",
+      "reason": "destination has more attackers than defenders",
+      "confidence": 0.64359,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "g6h5",
+      "stance": "neutral",
+      "reason": "Captures the opponent's pawn, creating a more favorable pawn structure and reducing the opponent's mobility.",
+      "confidence": 0.8,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "g6h5",
+      "stance": "support",
+      "reason": "Captures a pawn, creating a more favorable pawn structure and reducing the opponent's mobility.",
+      "confidence": 0.6199,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "g6h5",
+      "stance": "oppose",
+      "reason": "captures pawn",
+      "confidence": 0.6227611111111111,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "g6h5",
+      "stance": "neutral",
+      "reason": "Captures the opponent's pawn, creating a more favorable pawn structure and reducing the opponent's mobility.",
+      "confidence": 0.8,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "g6h5",
+      "stance": "oppose",
+      "reason": "Capturing the pawn on h5 simplifies the position but opens up the f-file for the opponent's king. While it improves pawn structure, it may not sustain long-term safety.",
+      "confidence": 0.8,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "g6h5",
+      "stance": "support",
+      "reason": "Captures an opponent's pawn, simplifying the position and improving Black's pawn structure.",
+      "confidence": 0.8,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "g6h5",
+      "stance": "neutral",
+      "reason": "Captures the opponent's pawn, creating a more favorable pawn structure and reducing the opponent's mobility.",
+      "confidence": 0.8,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "g6h5",
+      "stance": "support",
+      "reason": "Captures a pawn, creating a more favorable pawn structure and reducing the opponent's mobility.",
+      "confidence": 0.6199,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "e6f5",
+      "stance": "neutral",
+      "reason": "Moving the king to f5 maintains position while ensuring safety. The destination has equal defenders and attackers, preserving the king's role without creating weaknesses.",
+      "confidence": 0.5696,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "e6f5",
+      "stance": "neutral",
+      "reason": "Maintaining presence on the board but does not create immediate threats.",
+      "confidence": 0.6,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "g6h5",
+          "rank": 1,
+          "utility": 0.6199,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the opponent's pawn on h5, simplifying the position and improving Black's pawn structure."
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Advances the pawn to g5, restricting the opponent's options without immediate check, maintaining pressure."
+        },
+        {
+          "move_uci": "e6f5",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.5696,
+          "verdict": "neutral",
+          "reason": "Moves the king to f5, maintaining position but does not create immediate threats."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "g6h5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the opponent's pawn, simplifying the position and improving Black's pawn structure."
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Advancing the pawn to g5 restricts the opponent's options and maintains pressure, although not immediately forcing."
+        },
+        {
+          "move_uci": "e6f5",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.5696,
+          "verdict": "neutral",
+          "reason": "Moving the king to f5 maintains presence but does not create immediate threats, with equal defenders and attackers at the destination."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "g6h5",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.62,
+          "verdict": "support",
+          "reason": "Captures the opponent's pawn, creating a favorable pawn structure and reducing the opponent's mobility, but may open up the f-file for the opponent's king."
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Advancing the pawn to g5 restricts the opponent's options but does not provide immediate material gain."
+        },
+        {
+          "move_uci": "e6f5",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.57,
+          "verdict": "neutral",
+          "reason": "Moving the king to f5 maintains position without creating immediate threats, as the destination has equal defenders and attackers."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e6f5",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.5696,
+          "verdict": "neutral",
+          "reason": "Moving the king to f5 maintains position while ensuring safety. The destination has equal defenders and attackers, preserving the king's role without creating weaknesses."
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Advancing the pawn to g5 restricts the opponent's options and maintains pressure on the position, although it faces more attackers than defenders."
+        },
+        {
+          "move_uci": "g6h5",
+          "rank": 3,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "oppose",
+          "reason": "Capturing the pawn on h5 simplifies the position but opens up the f-file for the opponent's king. While it improves pawn structure, it may not sustain long-term safety."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "g6h5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the opponent's pawn, creating a more favorable pawn structure and reducing the opponent's mobility."
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Advancing the pawn to g5 restricts the opponent's options without immediate check, maintaining pressure on the position."
+        },
+        {
+          "move_uci": "e6f5",
+          "rank": 3,
+          "utility": 0.3,
+          "confidence": 0.5696,
+          "verdict": "neutral",
+          "reason": "Moving the king to f5 maintains position while ensuring safety. The destination has equal defenders and attackers, preserving the king's role without creating weaknesses."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e6f5",
+          "rank": 1,
+          "utility": 0.31400000000000006,
+          "confidence": 0.6151,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "g6h5",
+          "rank": 2,
+          "utility": 0.2921111111111111,
+          "confidence": 0.6227611111111111,
+          "verdict": "oppose",
+          "reason": "captures pawn"
+        },
+        {
+          "move_uci": "g6g5",
+          "rank": 3,
+          "utility": 0.23260000000000003,
+          "confidence": 0.64359,
+          "verdict": "oppose",
+          "reason": "destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "g6h5",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "g6h5",
+      "tactics": "g6h5",
+      "material": "g6h5",
+      "position": "e6f5",
+      "endgame": "g6h5",
+      "verifier": "e6f5"
+    },
+    "vote_counts": {
+      "g6h5": 4,
+      "e6f5": 2
+    },
+    "borda_scores": {
+      "g6h5": 8.415690277777777,
+      "g6g5": 4.75,
+      "e6f5": 3.5923499999999997
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "g6h5",
+  "selected_move_san": "gxh5",
+  "resulting_fen": "8/8/4k3/2KpP2p/5P2/8/8/8 w - - 0 54",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "g6h5",
+    "best_score_cp": 511,
+    "selected_score_cp": 555,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:33:51.690346+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 3,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "g6g5",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 0,
+    "tactical_safety_moves": [],
+    "initial_vote_counts": {
+      "g6g5": 2,
+      "g6h5": 2,
+      "e6f5": 2
+    },
+    "final_vote_counts": {
+      "g6h5": 4,
+      "e6f5": 2
+    },
+    "initial_agreement": 0.3333333333333333,
+    "final_agreement": 0.6666666666666666,
+    "agreement_delta": 0.3333333333333333,
+    "initial_vote_entropy": 1.0,
+    "final_vote_entropy": 0.9182958340544896,
+    "changed_agents": [
+      "endgame",
+      "forcing"
+    ],
+    "vote_change_count": 2,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 2106,
+      "invalid_json_count": 0,
+      "prompt_tokens": 30247,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 9.47325140000612
+  }
+}

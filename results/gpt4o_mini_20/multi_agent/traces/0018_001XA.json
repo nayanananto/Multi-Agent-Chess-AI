@@ -1,0 +1,1166 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "2r2rk1/pbq1bppp/8/8/2p1N3/P1Bn2P1/2Q2PBP/1R3RK1 w - - 4 24",
+  "side_to_move": "white",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "e4f6",
+      "move_san": "Nf6+",
+      "rationale": "This knight move puts the opponent in check, forcing a response. The only legal moves for Black after this check involve capturing the knight: either g7 captures or e7 captures, leading to a potential advantage for White.",
+      "confidence": 0.85
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "e4f6",
+      "move_san": "Nf6+",
+      "rationale": "This move gives check to the opponent's king, forcing a response. The knight is attacking the king while attacking the pawn on g7, thus creating a potential for later material gain with follow-up moves. The move also narrows down the opponent's responses to a few legal options, maintaining high utility in terms of tactical claim.",
+      "confidence": 0.85
+    },
+    {
+      "agent": "material",
+      "move_uci": "b1b7",
+      "move_san": "Rxb7",
+      "rationale": "captures bishop; destination has more attackers than defenders",
+      "confidence": 0.6080416666666667
+    },
+    {
+      "agent": "position",
+      "move_uci": "c3d4",
+      "move_san": "Bd4",
+      "rationale": "no deterministic forcing feature; positional claim is uncertain",
+      "confidence": 0.564875
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "c3d4",
+      "move_san": "Bd4",
+      "rationale": "endgame specialty has limited phase relevance",
+      "confidence": 0.6319
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "b1a1",
+      "move_san": "Ra1",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.60355
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "c2d3",
+      "move_san": "Qxd3",
+      "rationale": "Tactical safety-net: captures knight",
+      "confidence": 0.8
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "c3g7",
+      "move_san": "Bxg7",
+      "rationale": "Tactical safety-net: captures pawn",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e4f6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "This knight move checks the opponent's king, forcing a response. The only legal moves for Black involve capturing the knight, leading to a potential advantage for White."
+        },
+        {
+          "move_uci": "b1b7",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "support",
+          "reason": "This move captures a bishop, gaining material. The destination has more attackers than defenders, indicating a favorable exchange."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures the knight and prevents immediate threats to the queen, ensuring tactical safety."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.56,
+          "verdict": "neutral",
+          "reason": "This move does not provide a deterministic forcing feature and its positional gain is uncertain."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the pawn on g7 potentially opens up tactical opportunities, maintaining pressure on Black."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "This move does not provide an advantage as the destination has at least as many defenders as attackers."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "e4f6",
+          "rank": 1,
+          "utility": 0.85,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "This knight move puts the opponent in check, forcing a response. The only legal moves for Black after this check involve capturing the knight, leading to potential material gain for White."
+        },
+        {
+          "move_uci": "b1b7",
+          "rank": 2,
+          "utility": 0.608,
+          "confidence": 0.608,
+          "verdict": "support",
+          "reason": "This move captures a bishop, and the destination has more attackers than defenders, presenting a tactical advantage."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures a knight, maintaining a tactical advantage as it removes an opponent's piece."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 4,
+          "utility": 0.564,
+          "confidence": 0.564,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; positional claim is uncertain, as it does not create immediate threats."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 5,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures a pawn while attacking the opposing king, providing tactical gain."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 6,
+          "utility": 0.603,
+          "confidence": 0.603,
+          "verdict": "oppose",
+          "reason": "The destination has at least as many defenders as attackers, making this move less favorable tactically."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "b1b7",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.60804,
+          "verdict": "support",
+          "reason": "Captures a bishop (3.3) while facing no immediate recapture."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn (1.0) with no immediate recapture."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a knight (3.2) providing stable material gain."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; positional claim is uncertain."
+        },
+        {
+          "move_uci": "e4f6",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.85,
+          "verdict": "oppose",
+          "reason": "While checking the opponent's king, the compensation and follow-up are uncertain."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.60355,
+          "verdict": "neutral",
+          "reason": "Destination has at least as many defenders as attackers."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e4f6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "This move places the opponent in check, forcing a response and improving tactical positions."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the pawn puts additional pressure and potentially improves positioning."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "This move does not significantly improve positioning and lacks any forcing features."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the opponent's knight improves tactical positions and gains material advantage."
+        },
+        {
+          "move_uci": "b1b7",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.60804,
+          "verdict": "support",
+          "reason": "This capture improves material balance by winning a piece, and it is safe as the destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.60355,
+          "verdict": "neutral",
+          "reason": "Destination has at least as many defenders as attackers, indicating a stable position without improvement in coordination."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e4f6",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "This knight move gives a check, forcing a response from Black. The only legal moves for Black involve capturing the knight, allowing White to potentially gain material advantage."
+        },
+        {
+          "move_uci": "b1b7",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.61,
+          "verdict": "support",
+          "reason": "Capturing the bishop on b7 increases material count for White as destination has more attackers than defenders, providing tactical benefit."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 0.65,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the knight on d3 ensures material gain and improves White's position by eliminating a piece that attacks the center."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 4,
+          "utility": 0.55,
+          "confidence": 0.63,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; may improve position but lacks immediate tactical advantage."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 5,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Capturing the pawn on g7 allows material gain, but the strategic impact is less significant than the other moves."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 6,
+          "utility": 0.4,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "Moving to a1 does not capture or further improve position significantly; it has equal defenders and attackers, providing no tactical advantage."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "b1a1",
+          "rank": 1,
+          "utility": 0.34700000000000003,
+          "confidence": 0.60355,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "e4f6",
+          "rank": 2,
+          "utility": 0.31720000000000004,
+          "confidence": 0.61398,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 3,
+          "utility": 0.29100000000000004,
+          "confidence": 0.62315,
+          "verdict": "oppose",
+          "reason": "no deterministic forcing feature; positional claim is uncertain"
+        },
+        {
+          "move_uci": "b1b7",
+          "rank": 4,
+          "utility": 0.26926666666666665,
+          "confidence": 0.6307566666666667,
+          "verdict": "oppose",
+          "reason": "captures bishop; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 5,
+          "utility": 0.2681555555555556,
+          "confidence": 0.6311455555555556,
+          "verdict": "oppose",
+          "reason": "captures knight; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 6,
+          "utility": 0.24371111111111113,
+          "confidence": 0.6397011111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "e4f6",
+      "stance": "support",
+      "reason": "This knight move puts the opponent in check, forcing a response. The only legal moves for Black after this check involve capturing the knight, leading to potential material gain for White.",
+      "confidence": 0.85,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "e4f6",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check; destination has more attackers than defenders",
+      "confidence": 0.61398,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "e4f6",
+      "stance": "support",
+      "reason": "This knight move checks the opponent's king, forcing a response. The only legal moves for Black involve capturing the knight, leading to a potential advantage for White.",
+      "confidence": 0.85,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "e4f6",
+      "stance": "oppose",
+      "reason": "While checking the opponent's king, the compensation and follow-up are uncertain.",
+      "confidence": 0.85,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "e4f6",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check; destination has more attackers than defenders",
+      "confidence": 0.61398,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "b1b7",
+      "stance": "support",
+      "reason": "Capturing the bishop on b7 increases material count for White as destination has more attackers than defenders, providing tactical benefit.",
+      "confidence": 0.61,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "b1b7",
+      "stance": "support",
+      "reason": "This capture improves material balance by winning a piece, and it is safe as the destination has more attackers than defenders.",
+      "confidence": 0.60804,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "b1b7",
+      "stance": "support",
+      "reason": "This move captures a bishop, and the destination has more attackers than defenders, presenting a tactical advantage.",
+      "confidence": 0.608,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "c3d4",
+      "stance": "neutral",
+      "reason": "No deterministic forcing feature; may improve position but lacks immediate tactical advantage.",
+      "confidence": 0.63,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "c3d4",
+      "stance": "neutral",
+      "reason": "No deterministic forcing feature; positional claim is uncertain.",
+      "confidence": 0.564875,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "c3d4",
+      "stance": "neutral",
+      "reason": "This move does not significantly improve positioning and lacks any forcing features.",
+      "confidence": 0.564875,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "b1a1",
+      "stance": "oppose",
+      "reason": "This move does not provide an advantage as the destination has at least as many defenders as attackers.",
+      "confidence": 0.6,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e4f6",
+          "rank": 1,
+          "utility": 0.85,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "This knight move puts the opponent in check, forcing a response. Black must capture the knight, leading to a potential advantage for White."
+        },
+        {
+          "move_uci": "b1b7",
+          "rank": 2,
+          "utility": 0.61,
+          "confidence": 0.61,
+          "verdict": "support",
+          "reason": "Captures the bishop on b7, improving material count for White as the destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This captures the knight, offering tactical safety and preventing potential threats."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 4,
+          "utility": 0.56,
+          "confidence": 0.56,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; positional claim is uncertain."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 5,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Capturing the pawn potential but does not create an immediate check or forced line."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 6,
+          "utility": 0.6,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "This move does not provide an advantage as the destination has at least as many defenders as attackers."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "b1b7",
+          "rank": 1,
+          "utility": 0.6,
+          "confidence": 0.61,
+          "verdict": "support",
+          "reason": "Captures a bishop with more attackers than defenders, providing a tactical material advantage."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn while posing a tactical threat to the opponent's king; maintains initiative."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "oppose",
+          "reason": "Captures a knight but lacks a concrete tactical follow-up, thus assigning it a neutral utility at this stage."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "neutral",
+          "reason": "The move does not create any forcing features or immediate tactical advantages."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "oppose",
+          "reason": "The move does not improve tactical position as the destination has more defenders than attackers, making this a neutral move."
+        },
+        {
+          "move_uci": "e4f6",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "oppose",
+          "reason": "While it checks the king, the follow-up is uncertain, and defensive responses from Black compromise utility."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "b1b7",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.61,
+          "verdict": "support",
+          "reason": "Captures a bishop, resulting in favorable material exchange as the destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn on g7, increasing material advantage without immediate recapture threats."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a knight, which improves material standing with no immediate counterplay from the opponent."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.5,
+          "verdict": "neutral",
+          "reason": "Destination has equal defenders and attackers; no material gain."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.564,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; positional improvement remains uncertain."
+        },
+        {
+          "move_uci": "e4f6",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.5,
+          "verdict": "oppose",
+          "reason": "Checks the king, but compensation and follow-up are uncertain; not a stable material gain."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "b1b7",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.60804,
+          "verdict": "support",
+          "reason": "Capturing the bishop increases material count and maintains safety since the destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "e4f6",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.85,
+          "verdict": "oppose",
+          "reason": "Although this move checks the opponent, immediate material compensation and follow-up are uncertain."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the knight creates a tactical advantage without immediate counteraction."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the pawn at g7 creates a tactical safety-net and improves positioning."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "This move lacks forcing features and does not significantly improve positioning."
+        },
+        {
+          "move_uci": "b1a1",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.60355,
+          "verdict": "neutral",
+          "reason": "This move does not improve coordination as it has an equal number of defenders and attackers at the destination."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "b1a1",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "oppose",
+          "reason": "Destination has at least as many defenders as attackers; therefore, this move does not provide an advantage."
+        },
+        {
+          "move_uci": "b1b7",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "support",
+          "reason": "This move captures the bishop, and the destination has more attackers than defenders, presenting a tactical advantage."
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "support",
+          "reason": "Capturing the knight at destination provides material gain, and the destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; positional claim is uncertain."
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "support",
+          "reason": "Captures a pawn and increases material advantage, with the destination being safe from immediate threats."
+        },
+        {
+          "move_uci": "e4f6",
+          "rank": 6,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "oppose",
+          "reason": "Although it checks the opponent's king, the compensation and follow-up are uncertain, making this move less favorable."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "b1a1",
+          "rank": 1,
+          "utility": 0.34700000000000003,
+          "confidence": 0.60355,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "e4f6",
+          "rank": 2,
+          "utility": 0.31720000000000004,
+          "confidence": 0.61398,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c3d4",
+          "rank": 3,
+          "utility": 0.29100000000000004,
+          "confidence": 0.62315,
+          "verdict": "oppose",
+          "reason": "no deterministic forcing feature; positional claim is uncertain"
+        },
+        {
+          "move_uci": "b1b7",
+          "rank": 4,
+          "utility": 0.26926666666666665,
+          "confidence": 0.6307566666666667,
+          "verdict": "oppose",
+          "reason": "captures bishop; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c2d3",
+          "rank": 5,
+          "utility": 0.2681555555555556,
+          "confidence": 0.6311455555555556,
+          "verdict": "oppose",
+          "reason": "captures knight; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c3g7",
+          "rank": 6,
+          "utility": 0.24371111111111113,
+          "confidence": 0.6397011111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "b1b7",
+    "method": "runoff",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "e4f6",
+      "tactics": "b1b7",
+      "material": "b1b7",
+      "position": "b1b7",
+      "endgame": "b1a1",
+      "verifier": "b1a1"
+    },
+    "vote_counts": {
+      "b1b7": 6
+    },
+    "borda_scores": {
+      "e4f6": 12.27648,
+      "b1b7": 21.960428333333333,
+      "c2d3": 13.957786388888888,
+      "c3d4": 9.27958125,
+      "c3g7": 11.200000000000001,
+      "b1a1": 10.7544375
+    },
+    "runoff_candidates": [
+      "b1b7",
+      "c2d3"
+    ],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "b1b7",
+  "selected_move_san": "Rxb7",
+  "resulting_fen": "2r2rk1/pRq1bppp/8/8/2p1N3/P1Bn2P1/2Q2PBP/5RK1 b - - 0 24",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "b1b7",
+    "best_score_cp": 350,
+    "selected_score_cp": 385,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:41:11.418156+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 6,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "e4f6",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 2,
+    "tactical_safety_moves": [
+      "c2d3",
+      "c3g7"
+    ],
+    "initial_vote_counts": {
+      "e4f6": 4,
+      "b1b7": 1,
+      "b1a1": 1
+    },
+    "final_vote_counts": {
+      "e4f6": 1,
+      "b1b7": 3,
+      "b1a1": 2
+    },
+    "initial_agreement": 0.6666666666666666,
+    "final_agreement": 0.5,
+    "agreement_delta": -0.16666666666666663,
+    "initial_vote_entropy": 0.7896900821428475,
+    "final_vote_entropy": 0.920619835714305,
+    "changed_agents": [
+      "endgame",
+      "position",
+      "tactics"
+    ],
+    "vote_change_count": 3,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 2688,
+      "completion_tokens": 3508,
+      "invalid_json_count": 0,
+      "prompt_tokens": 78612,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 17.607633999999962
+  }
+}

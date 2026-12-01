@@ -1,0 +1,30 @@
+{
+  "signature": "28a1c2a0328fe3186e8c687172a3718c44607149d65f4ffdcd8c9a05d9d2268e",
+  "id": "001Wz",
+  "fen": "6k1/5ppp/r1p5/p1n1rP2/8/2P2N1P/2P3P1/3R2K1 w - - 0 22",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "d1d8",
+    "reason": "This move puts the black king in check, forcing it to move. With only one legal move available after this and no immediate threats to the rook, this is a strong tactical move that can put significant pressure on the opponent's position.",
+    "confidence": 0.9
+  },
+  "runtime_seconds": 1.6892851000011433,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 5264,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 66,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d1d8",
+    "best_score_cp": 99998,
+    "selected_score_cp": 99999,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  }
+}

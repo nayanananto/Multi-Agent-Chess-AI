@@ -1,0 +1,30 @@
+{
+  "signature": "bef295c16f6f24eecccba64d6c5aebbd647805481af724fb49d03af50b568e6b",
+  "id": "000Pw",
+  "fen": "6k1/5p1p/4p3/4q3/3n4/2Q3P1/PP1N1P1P/6K1 b - - 3 37",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "e5g3",
+    "reason": "This move captures a pawn and delivers a check, forcing the opponent to respond, and it also increases pressure dealing with potential threats on the board.",
+    "confidence": 0.85
+  },
+  "runtime_seconds": 1.5592673999999533,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 6212,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 48,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d4e2",
+    "best_score_cp": 565,
+    "selected_score_cp": -727,
+    "centipawn_loss": 1292,
+    "depth": 14,
+    "error": null
+  }
+}

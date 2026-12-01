@@ -1,0 +1,30 @@
+{
+  "signature": "d4fc9e9e304506d1be3c5fa6d9fd3d0f5a19b8fcbfe5a6819b760354920e0476",
+  "id": "001Fg",
+  "fen": "5r1k/pQR3pp/5rp1/3B4/q2n4/7P/P4PP1/5RK1 b - - 4 30",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "a4a2",
+    "reason": "Capturing the pawn on a2 increases material advantage and removes a potential threat to the rook on b3, while maintaining activity for the queen. It creates a clear path for further attacks.",
+    "confidence": 0.85
+  },
+  "runtime_seconds": 1.8811626999959117,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 7963,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 57,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d4e2",
+    "best_score_cp": 405,
+    "selected_score_cp": -607,
+    "centipawn_loss": 1012,
+    "depth": 14,
+    "error": null
+  }
+}

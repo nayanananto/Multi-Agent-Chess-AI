@@ -1,0 +1,750 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "4r3/1k6/pp3P2/1b5p/3R1p2/P1R2P2/1P4PP/6K1 b - - 0 35",
+  "side_to_move": "black",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "e8e1",
+      "move_san": "Re1+",
+      "rationale": "This move gives a check to the opponent's king, forcing a response. It is a direct check and leaves the opponent with limited replies, thus establishing a forcing move. The only legal reply for White is Kb8.",
+      "confidence": 0.9
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "e8e1",
+      "move_san": "Re1+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.58675
+    },
+    {
+      "agent": "material",
+      "move_uci": "e8e1",
+      "move_san": "Re1+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.626125
+    },
+    {
+      "agent": "position",
+      "move_uci": "e8e5",
+      "move_san": "Re5",
+      "rationale": "no deterministic forcing feature; positional claim is uncertain",
+      "confidence": 0.564875
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "e8e1",
+      "move_san": "Re1+",
+      "rationale": "deterministic facts confirm check; endgame specialty has limited phase relevance",
+      "confidence": 0.6284000000000001
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "e8e1",
+      "move_san": "Re1+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.59165
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives a check to White's king, forcing a response. The only legal reply for White is Kb8 due to the threatening nature of the check."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "While e8e5 does not check the opponent's king or create a forcing situation, it is a legal move. However, it lacks a deterministic forcing feature."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives a check to the opponent's king, forcing a response (only Kb8 possible). Confirmed as a direct check and establishes a forcing move."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.2,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; the positional claim is uncertain and lacks a clear tactical gain."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives a check to the opponent's king, forcing a response. It limits White's legal replies, establishing a position of initiative."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; the positional claim is uncertain."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives a check to the opponent's king, forcing a response. It effectively limits the opponent's replies, improving positional coordination and creating immediate tactical pressure."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "This move does not create immediate forcing threats and has uncertain positional benefits. It may improve positioning but lacks decisive effectiveness compared to the check."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move checks the opponent's king, forcing a response. The only legal reply for White is Kb8, establishing a direct attack and providing clear forcing play."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "The move does not create a forcing situation or leverage a tactical advantage. It maintains position but lacks immediate impact, thus demonstrating uncertain positional value."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.29100000000000004,
+          "confidence": 0.62315,
+          "verdict": "oppose",
+          "reason": "no deterministic forcing feature; positional claim is uncertain"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "e8e1",
+      "stance": "support",
+      "reason": "This move gives a check to the opponent's king, forcing a response (only Kb8 possible). Confirmed as a direct check and establishes a forcing move.",
+      "confidence": 0.9,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "e8e1",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check",
+      "confidence": 0.59165,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "e8e1",
+      "stance": "support",
+      "reason": "This move gives a check to White's king, forcing a response. The only legal reply for White is Kb8 due to the threatening nature of the check.",
+      "confidence": 0.9,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "e8e1",
+      "stance": "support",
+      "reason": "This move gives a check to the opponent's king, forcing a response. It limits White's legal replies, establishing a position of initiative.",
+      "confidence": 0.9,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "e8e1",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check",
+      "confidence": 0.59165,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "e8e1",
+      "stance": "support",
+      "reason": "This move checks the opponent's king, forcing a response. The only legal reply for White is Kb8, establishing a direct attack and providing clear forcing play.",
+      "confidence": 0.9,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "e8e1",
+      "stance": "support",
+      "reason": "This move gives a check to the opponent's king, forcing a response. It effectively limits the opponent's replies, improving positional coordination and creating immediate tactical pressure.",
+      "confidence": 0.9,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "e8e1",
+      "stance": "support",
+      "reason": "This move gives a check to the opponent's king, forcing a response (only Kb8 possible). Confirmed as a direct check and establishes a forcing move.",
+      "confidence": 0.9,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "e8e5",
+      "stance": "neutral",
+      "reason": "The move does not create a forcing situation or leverage a tactical advantage. It maintains position but lacks immediate impact, thus demonstrating uncertain positional value.",
+      "confidence": 0.564875,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "e8e5",
+      "stance": "neutral",
+      "reason": "No deterministic forcing feature; the positional claim is uncertain.",
+      "confidence": 0.564875,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "e8e1",
+      "stance": "support",
+      "reason": "This move gives a check to the opponent's king, forcing a response. It effectively limits the opponent's replies, improving positional coordination and creating immediate tactical pressure.",
+      "confidence": 0.9,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "e8e1",
+      "stance": "support",
+      "reason": "This move gives a check to White's king, forcing a response. The only legal reply for White is Kb8 due to the threatening nature of the check.",
+      "confidence": 0.9,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives check to White's king, forcing the only legal reply Kb8. The deterministic fact confirms it as a forcing move."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "This move does not create a forcing situation or leverage a tactical advantage; the positional claim is uncertain with no deterministic checks or mates."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives a check to the opponent's king, forcing a response (only Kb8 possible). Confirmed as a direct check and establishes a forcing move."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; the positional claim is uncertain."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives a check to the opponent's king, forcing a response and limiting legal replies to Kb8. It establishes a direct tactical initiative."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "This move does not create a forcing situation or leverage a tactical advantage. Its positional claim lacks immediate impact and is thus uncertain."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives a check to the opponent's king, forcing a response. The only legal reply for White is Kb8."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.564875,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "No deterministic forcing feature; the positional claim is uncertain. This move does not create immediate tactical pressure."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move gives a check to the opponent's king, forcing a response (only Kb8 possible). It establishes a direct attack and provides clear forcing play."
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.564875,
+          "verdict": "neutral",
+          "reason": "The move does not create a forcing situation or leverage a tactical advantage. It maintains position but lacks immediate impact, demonstrating uncertain positional value."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e8e1",
+          "rank": 1,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "e8e5",
+          "rank": 2,
+          "utility": 0.29100000000000004,
+          "confidence": 0.62315,
+          "verdict": "oppose",
+          "reason": "no deterministic forcing feature; positional claim is uncertain"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "e8e1",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "e8e1",
+      "tactics": "e8e1",
+      "material": "e8e1",
+      "position": "e8e1",
+      "endgame": "e8e1",
+      "verifier": "e8e1"
+    },
+    "vote_counts": {
+      "e8e1": 6
+    },
+    "borda_scores": {
+      "e8e1": 5.7729125,
+      "e8e5": 0.0
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "e8e1",
+  "selected_move_san": "Re1+",
+  "resulting_fen": "8/1k6/pp3P2/1b5p/3R1p2/P1R2P2/1P4PP/4r1K1 w - - 1 36",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e8e1",
+    "best_score_cp": 99998,
+    "selected_score_cp": 99999,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:34:00.786251+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 2,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "e8e1",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 0,
+    "tactical_safety_moves": [],
+    "initial_vote_counts": {
+      "e8e1": 6
+    },
+    "final_vote_counts": {
+      "e8e1": 6
+    },
+    "initial_agreement": 1.0,
+    "final_agreement": 1.0,
+    "agreement_delta": 0.0,
+    "initial_vote_entropy": 0.0,
+    "final_vote_entropy": 0.0,
+    "changed_agents": [],
+    "vote_change_count": 0,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 1670,
+      "invalid_json_count": 0,
+      "prompt_tokens": 49822,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 9.091965300001903
+  }
+}

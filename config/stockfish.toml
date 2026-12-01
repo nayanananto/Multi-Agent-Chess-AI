@@ -1,0 +1,6 @@
+[stockfish]
+enabled = true
+binary = "tools/stockfish.exe"
+depth = 14
+hash_mb = 128
+threads = 1

@@ -1,0 +1,863 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "r2qr1k1/b1p2ppp/p5n1/P1p1p3/4P1n1/B2P2Pb/3NBP1P/RN1QR1K1 w - - 0 17",
+  "side_to_move": "white",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "e2g4",
+      "move_san": "Bxg4",
+      "rationale": "captures knight; destination has at least as many defenders as attackers",
+      "confidence": 0.6523244444444445
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "e2g4",
+      "move_san": "Bxg4",
+      "rationale": "The move Bxg4 captures the knight on g4 and significantly reduces Black's material. It creates a concrete tactical threat and can disrupt black's setup. This presents a strong immediate benefit with a high potential follow-up since Black is left with fewer pieces to defend the position.",
+      "confidence": 0.9
+    },
+    {
+      "agent": "material",
+      "move_uci": "e2g4",
+      "move_san": "Bxg4",
+      "rationale": "captures knight; destination has at least as many defenders as attackers",
+      "confidence": 0.601488888888889
+    },
+    {
+      "agent": "position",
+      "move_uci": "e1f1",
+      "move_san": "Rf1",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.5876250000000001
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "e1f1",
+      "move_san": "Rf1",
+      "rationale": "destination has at least as many defenders as attackers; endgame specialty has limited phase relevance",
+      "confidence": 0.62994
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "e1f1",
+      "move_san": "Rf1",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.5973900000000001
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "a3c5",
+      "move_san": "Bxc5",
+      "rationale": "Tactical safety-net: captures pawn",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "a3c5",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn on c5 and disrupts black's structure; strengthens white's position."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Rook move to f1 improves protection but does not create immediate threats."
+        },
+        {
+          "move_uci": "e2g4",
+          "rank": 3,
+          "utility": 0.7,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the knight on g4, gaining material and creating a tactical advantage."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "e2g4",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Bishop captures knight on g4, eliminating a key defender and potentially disrupting Black's strategy."
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Bishop captures pawn on c5, gaining material and creating tactical pressure."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 3,
+          "utility": 0.6,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Rook move to f1 does not create immediate threats but maintains piece safety; however, it lacks concrete tactical advancement."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "a3c5",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn (valued at 1.0), improving material. However, Black can recapture."
+        },
+        {
+          "move_uci": "e2g4",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures a knight (valued at 3.2), resulting in a stable material gain and reducing opponent's resources."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Positions the rook defensively, but does not provide material gain and does not directly address opponent threats."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e2g4",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures opponent's knight, reducing their material and tactical potential."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Solidifies rook position; however, does not actively improve coordination."
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "oppose",
+          "reason": "Captures a pawn but may expose the bishop on c5 to attacks later."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e2g4",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the knight on g4 and significantly reduces Black's material; creates a concrete tactical threat."
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn, gaining material advantage and improving piece activity."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 3,
+          "utility": 0.6,
+          "confidence": 0.62994,
+          "verdict": "neutral",
+          "reason": "Maintains position without immediate threats; limited phase relevance due to middlegame context."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e1f1",
+          "rank": 1,
+          "utility": 0.3646,
+          "confidence": 0.5973900000000001,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "e2g4",
+          "rank": 2,
+          "utility": 0.3011555555555556,
+          "confidence": 0.6195955555555556,
+          "verdict": "oppose",
+          "reason": "captures knight; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 3,
+          "utility": 0.24371111111111113,
+          "confidence": 0.6397011111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "e2g4",
+      "stance": "support",
+      "reason": "Bishop captures knight on g4, eliminating a key defender and potentially disrupting Black's strategy.",
+      "confidence": 0.9,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "e2g4",
+      "stance": "oppose",
+      "reason": "captures knight; destination has at least as many defenders as attackers",
+      "confidence": 0.6195955555555556,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "e2g4",
+      "stance": "support",
+      "reason": "Captures the knight on g4, gaining material and creating a tactical advantage.",
+      "confidence": 0.9,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "e2g4",
+      "stance": "support",
+      "reason": "Captures a knight (valued at 3.2), resulting in a stable material gain and reducing opponent's resources.",
+      "confidence": 0.9,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "e2g4",
+      "stance": "oppose",
+      "reason": "captures knight; destination has at least as many defenders as attackers",
+      "confidence": 0.6195955555555556,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "e2g4",
+      "stance": "support",
+      "reason": "Captures the knight on g4 and significantly reduces Black's material; creates a concrete tactical threat.",
+      "confidence": 0.9,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "e2g4",
+      "stance": "support",
+      "reason": "Captures opponent's knight, reducing their material and tactical potential.",
+      "confidence": 0.9,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "e2g4",
+      "stance": "support",
+      "reason": "Bishop captures knight on g4, eliminating a key defender and potentially disrupting Black's strategy.",
+      "confidence": 0.9,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "e1f1",
+      "stance": "neutral",
+      "reason": "Maintains position without immediate threats; limited phase relevance due to middlegame context.",
+      "confidence": 0.62994,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "e1f1",
+      "stance": "neutral",
+      "reason": "Positions the rook defensively, but does not provide material gain and does not directly address opponent threats.",
+      "confidence": 0.6,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "e1f1",
+      "stance": "neutral",
+      "reason": "Solidifies rook position; however, does not actively improve coordination.",
+      "confidence": 0.6,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "e1f1",
+      "stance": "neutral",
+      "reason": "Rook move to f1 improves protection but does not create immediate threats.",
+      "confidence": 0.6,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "e2g4",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures a knight on g4, gaining material and creating a tactical advantage."
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn, improving material and tactical positioning."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Positions the rook defensively, but does not provide material gain or address immediate threats."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "e2g4",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "The move Bxg4 captures a knight on g4, reducing Black's material and directly creating a tactical advantage."
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "The move Bxc5 captures a pawn, gaining material and removing one of Black's pawns."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 3,
+          "utility": 0.3,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Rf1 solidifies the rook's position; however, it does not improve immediate tactical threat or gain material."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "e2g4",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures a knight (valued at 3.2), resulting in a stable material gain and reducing opponent's resources."
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a pawn (valued at 1.0); however, the material gain is less significant compared to capturing the knight."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Positions the rook defensively, but does not provide material gain and does not directly address opponent threats."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "e2g4",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the knight on g4, which significantly reduces Black's material and tactical potential."
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn on c5, improving White's position without creating immediate weaknesses."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Rook moves to f1, improving defense but not enhancing offensive coordination or addressing immediate threats."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "e2g4",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the knight on g4, significantly reducing Black's material and creating a tactical advantage."
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the pawn on c5, simplifying the position while gaining material."
+        },
+        {
+          "move_uci": "e1f1",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Positions the rook defensively but does not create immediate threats or address the opponent's tactical possibilities."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "e1f1",
+          "rank": 1,
+          "utility": 0.3646,
+          "confidence": 0.5973900000000001,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "e2g4",
+          "rank": 2,
+          "utility": 0.3011555555555556,
+          "confidence": 0.6195955555555556,
+          "verdict": "oppose",
+          "reason": "captures knight; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "a3c5",
+          "rank": 3,
+          "utility": 0.24371111111111113,
+          "confidence": 0.6397011111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "e2g4",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "e2g4",
+      "tactics": "e2g4",
+      "material": "e2g4",
+      "position": "e2g4",
+      "endgame": "e2g4",
+      "verifier": "e1f1"
+    },
+    "vote_counts": {
+      "e2g4": 5,
+      "e1f1": 1
+    },
+    "borda_scores": {
+      "e2g4": 10.654898888888889,
+      "a3c5": 4.75,
+      "e1f1": 1.798695
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "e2g4",
+  "selected_move_san": "Bxg4",
+  "resulting_fen": "r2qr1k1/b1p2ppp/p5n1/P1p1p3/4P1B1/B2P2Pb/3N1P1P/RN1QR1K1 b - - 0 17",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e2g4",
+    "best_score_cp": 307,
+    "selected_score_cp": 294,
+    "centipawn_loss": 13,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:33:17.298382+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 3,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "e2g4",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 1,
+    "tactical_safety_moves": [
+      "a3c5"
+    ],
+    "initial_vote_counts": {
+      "a3c5": 2,
+      "e2g4": 3,
+      "e1f1": 1
+    },
+    "final_vote_counts": {
+      "e2g4": 5,
+      "e1f1": 1
+    },
+    "initial_agreement": 0.5,
+    "final_agreement": 0.8333333333333334,
+    "agreement_delta": 0.33333333333333337,
+    "initial_vote_entropy": 0.9206198357143051,
+    "final_vote_entropy": 0.6500224216483541,
+    "changed_agents": [
+      "forcing",
+      "material"
+    ],
+    "vote_change_count": 2,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 2036,
+      "invalid_json_count": 0,
+      "prompt_tokens": 46897,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 13.713671700003033
+  }
+}

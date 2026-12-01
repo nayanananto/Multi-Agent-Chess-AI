@@ -1,0 +1,30 @@
+{
+  "signature": "733aef69a8b9a5890c5d2d1bf1b1a1847fcb21994705d56e01be953666da6959",
+  "id": "000Sa",
+  "fen": "2Q2bk1/5p1p/p5p1/2p3P1/4B3/7P/qPr2P2/2K4R w - - 0 33",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "e4c2",
+    "reason": "Capturing the rook on c2 with the bishop removes a powerful piece from the opponent while also gaining material advantage, which is crucial given the current board position.",
+    "confidence": 0.85
+  },
+  "runtime_seconds": 2.085308299996541,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 935,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 51,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e4c2",
+    "best_score_cp": 404,
+    "selected_score_cp": 432,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  }
+}

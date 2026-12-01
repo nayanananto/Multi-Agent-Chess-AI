@@ -1,0 +1,30 @@
+{
+  "signature": "21700880f28aeb1335e0e4c56377d1bab008966e477c5ae4c30b3ed6881adb18",
+  "id": "001cr",
+  "fen": "8/3B2pp/p5k1/6P1/1ppp1K2/8/1P6/8 w - - 0 39",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "d7e8",
+    "reason": "This move delivers checkmate, as the bishop on e8 attacks the black king with no available escape or blocking moves for black.",
+    "confidence": 1.0
+  },
+  "runtime_seconds": 1.2608471999992616,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 2882,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 45,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d7e8",
+    "best_score_cp": 99999,
+    "selected_score_cp": 100000,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  }
+}

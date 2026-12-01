@@ -1,0 +1,759 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "8/3B2pp/p5k1/6P1/1ppp1K2/8/1P6/8 w - - 0 39",
+  "side_to_move": "white",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "d7e8",
+      "move_san": "Be8#",
+      "rationale": "deterministic facts confirm immediate checkmate",
+      "confidence": 0.99
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "d7e8",
+      "move_san": "Be8#",
+      "rationale": "deterministic facts confirm immediate checkmate",
+      "confidence": 0.99
+    },
+    {
+      "agent": "material",
+      "move_uci": "d7e8",
+      "move_san": "Be8#",
+      "rationale": "deterministic facts confirm immediate checkmate",
+      "confidence": 0.99
+    },
+    {
+      "agent": "position",
+      "move_uci": "d7e8",
+      "move_san": "Be8#",
+      "rationale": "deterministic facts confirm immediate checkmate",
+      "confidence": 0.99
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "d7e8",
+      "move_san": "Be8#",
+      "rationale": "deterministic facts confirm immediate checkmate",
+      "confidence": 0.99
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "d7e8",
+      "move_san": "Be8#",
+      "rationale": "deterministic facts confirm immediate checkmate",
+      "confidence": 0.99
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "d7f5",
+      "move_san": "Bf5+",
+      "rationale": "Tactical safety-net: forcing check",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 0.99,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm immediate checkmate."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Tactical safety-net: forcing check."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Immediate checkmate is confirmed by deterministic facts."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forces a check, but does not guarantee immediate victory."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "This move results in immediate checkmate, demonstrating decisive material gain in terms of positional dominance."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "While this move gives check, it does not lead to immediate victory. It potentially exposes the position to counterplay."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm immediate checkmate."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing check as a tactical safety-net, though it does not guarantee immediate victory."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Immediate checkmate established by deterministic facts."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing check, but does not lead to immediate decisive advantage."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "deterministic facts confirm immediate checkmate"
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.36560000000000004,
+          "confidence": 0.59704,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; destination has at least as many defenders as attackers"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "Immediate checkmate is confirmed by deterministic facts.",
+      "confidence": 0.99,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "deterministic facts confirm immediate checkmate",
+      "confidence": 0.99,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "Deterministic facts confirm immediate checkmate.",
+      "confidence": 0.99,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "This move results in immediate checkmate, demonstrating decisive material gain in terms of positional dominance.",
+      "confidence": 0.99,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "deterministic facts confirm immediate checkmate",
+      "confidence": 0.99,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "Immediate checkmate established by deterministic facts.",
+      "confidence": 0.99,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "Deterministic facts confirm immediate checkmate.",
+      "confidence": 0.99,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "Immediate checkmate is confirmed by deterministic facts.",
+      "confidence": 0.99,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "Immediate checkmate established by deterministic facts.",
+      "confidence": 0.99,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "This move results in immediate checkmate, demonstrating decisive material gain in terms of positional dominance.",
+      "confidence": 0.99,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "Deterministic facts confirm immediate checkmate.",
+      "confidence": 0.99,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "d7e8",
+      "stance": "support",
+      "reason": "Deterministic facts confirm immediate checkmate.",
+      "confidence": 0.99,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm immediate checkmate."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing check, but does not lead to immediate checkmate."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Immediate checkmate is confirmed by deterministic facts."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forces a check but does not lead to immediate advantage or checkmate."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm immediate checkmate."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "neutral",
+          "reason": "This move gives check but does not guarantee checkmate, uncertain follow-up for opponent."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm immediate checkmate."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing check, though the position allows opponent responses that prevent a quick resolution."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm immediate checkmate."
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forces check and maintains momentum, but does not lead to immediate victory."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "d7e8",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "deterministic facts confirm immediate checkmate"
+        },
+        {
+          "move_uci": "d7f5",
+          "rank": 2,
+          "utility": 0.36560000000000004,
+          "confidence": 0.59704,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; destination has at least as many defenders as attackers"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "d7e8",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "d7e8",
+      "tactics": "d7e8",
+      "material": "d7e8",
+      "position": "d7e8",
+      "endgame": "d7e8",
+      "verifier": "d7e8"
+    },
+    "vote_counts": {
+      "d7e8": 6
+    },
+    "borda_scores": {
+      "d7e8": 5.737500000000001,
+      "d7f5": 0.0
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "d7e8",
+  "selected_move_san": "Be8#",
+  "resulting_fen": "4B3/6pp/p5k1/6P1/1ppp1K2/8/1P6/8 b - - 1 39",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d7e8",
+    "best_score_cp": 99999,
+    "selected_score_cp": 100000,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:41:18.437780+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 2,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "d7e8",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 1,
+    "tactical_safety_moves": [
+      "d7f5"
+    ],
+    "initial_vote_counts": {
+      "d7e8": 6
+    },
+    "final_vote_counts": {
+      "d7e8": 6
+    },
+    "initial_agreement": 1.0,
+    "final_agreement": 1.0,
+    "agreement_delta": 0.0,
+    "initial_vote_entropy": 0.0,
+    "final_vote_entropy": 0.0,
+    "changed_agents": [],
+    "vote_change_count": 0,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 1408,
+      "completion_tokens": 1302,
+      "invalid_json_count": 0,
+      "prompt_tokens": 35952,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 6.999898399997619
+  }
+}

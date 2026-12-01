@@ -1,0 +1,1061 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "r4rk1/pp2Bppp/2n1b3/q1pp4/8/P1Q2NP1/1PP1PP1P/2KR3R b - - 1 15",
+  "side_to_move": "black",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "a5a4",
+      "move_san": "Qa4",
+      "rationale": "The move Qa4 attacks the pawn on a7 and indirectly pressures the knight on c6. Furthermore, it maintains potential for future checks against the black king. The position is well-defended without immediate threats from black.",
+      "confidence": 0.85
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "a5c3",
+      "move_san": "Qxc3",
+      "rationale": "This captures the queen, gaining material. It presents a concrete tactical motif by removing a defender from the c3 square, enabling further threats against the opponent's position. Following this move, the opponent has limited responses, struggling to handle the material deficit. This move significantly increases control in the center and pressure on the opponent's pieces.",
+      "confidence": 0.9
+    },
+    {
+      "agent": "material",
+      "move_uci": "a5c3",
+      "move_san": "Qxc3",
+      "rationale": "captures queen; destination has more attackers than defenders",
+      "confidence": 0.5673250000000001
+    },
+    {
+      "agent": "position",
+      "move_uci": "a7a6",
+      "move_san": "a6",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.5815
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "a5c3",
+      "move_san": "Qxc3",
+      "rationale": "captures queen; destination has more attackers than defenders; endgame specialty has limited phase relevance",
+      "confidence": 0.61314
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "a7a6",
+      "move_san": "a6",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.5920000000000001
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "c6e7",
+      "move_san": "Nxe7",
+      "rationale": "Tactical safety-net: captures bishop",
+      "confidence": 0.8
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "a5a3",
+      "move_san": "Qxa3",
+      "rationale": "Tactical safety-net: captures pawn",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn on a3, gaining material. This move has tactical significance but does not create immediate threats."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "Maintains pressure on the position and indirectly attacks the knight on c6, setting up potential threats. Well-defended position."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 3,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the opponent's queen, gaining a significant material advantage. This move increases control over the center."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.58,
+          "verdict": "neutral",
+          "reason": "Advances a pawn with no direct tactical impact or threats to the opponent."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a bishop, improving tactical safety and material balance."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move captures a pawn, gaining material advantage. It directly threatens the position and opens up further tactical opportunities."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move captures the opponent's queen, significantly increasing material advantage and control over the center, with limited responses from the opponent."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 3,
+          "utility": 0.4,
+          "confidence": 0.7,
+          "verdict": "neutral",
+          "reason": "Although this move pressures the pawn on a7 and indirectly targets the knight on c6, it does not create immediate threats or tactical motifs."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.3,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "Moving the pawn to a6 does not create immediate threats or tactical advantages, as the destination is well-defended with no attacking potential."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures a bishop, gaining material while removing a defender, though it may lead to a more defensive position."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.567325,
+          "verdict": "support",
+          "reason": "Capturing the pawn provides material gain, and the destination is unprotected by defenders."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Capturing the opposing queen represents a significant material gain, with the destination being adequately secured by an attacker."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.5815,
+          "verdict": "neutral",
+          "reason": "The move does not capture and keeps the position stable with equal defenders and attackers."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.592,
+          "verdict": "neutral",
+          "reason": "This pawn move does not capture and maintains the position, allowing black to reinforce defenses."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.1,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the bishop leads to material gain, while the destination is sufficiently defended."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures the pawn on a3, gaining material without creating weaknesses. However, it does expose the queen slightly, requiring careful consideration of its future safety."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.85,
+          "verdict": "neutral",
+          "reason": "While Qa4 maintains pressure and attacks the pawn on a7, it does not provide an immediate advantage and keeps the queen in a potentially vulnerable position."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Capturing the opponent's queen on c3 is a strong tactical decision that significantly increases material advantage and control. Destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.4,
+          "confidence": 0.59,
+          "verdict": "support",
+          "reason": "Although a6 fortifies the a7 pawn and prevents potential attacks, it does not improve the overall coordination or pressure on the opponent. Nevertheless, it is a safe move."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the bishop on e7 removes a key defender for Black and improves positional strength. However, it should be played cautiously, considering counterplay from Black."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the opponent's queen, significantly gaining material advantage and disrupting their position."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.85,
+          "verdict": "neutral",
+          "reason": "While it applies pressure and maintains position, it does not capture material nor create immediate threats."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 3,
+          "utility": 0.85,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the opponent's queen, gaining a substantial material advantage and increasing control over the center."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.58,
+          "verdict": "neutral",
+          "reason": "Does not change the tactical situation significantly; the position remains reasonably stable."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a piece, improving material balance while also reducing the opponent's threats."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "a7a6",
+          "rank": 1,
+          "utility": 0.38,
+          "confidence": 0.5920000000000001,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 2,
+          "utility": 0.3326,
+          "confidence": 0.6085900000000001,
+          "verdict": "oppose",
+          "reason": "captures queen; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 3,
+          "utility": 0.31766666666666665,
+          "confidence": 0.6138166666666667,
+          "verdict": "oppose",
+          "reason": "captures bishop"
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 4,
+          "utility": 0.281,
+          "confidence": 0.62665,
+          "verdict": "oppose",
+          "reason": "no deterministic forcing feature; positional claim is uncertain"
+        },
+        {
+          "move_uci": "a5a3",
+          "rank": 5,
+          "utility": 0.19531111111111113,
+          "confidence": 0.6566411111111111,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "a5a4",
+      "stance": "neutral",
+      "reason": "Although this move pressures the pawn on a7 and indirectly targets the knight on c6, it does not create immediate threats or tactical motifs.",
+      "confidence": 0.7,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "a5a4",
+      "stance": "oppose",
+      "reason": "no deterministic forcing feature; positional claim is uncertain",
+      "confidence": 0.62665,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "a5c3",
+      "stance": "support",
+      "reason": "Captures the opponent's queen, gaining a significant material advantage. This move increases control over the center.",
+      "confidence": 0.9,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "a5c3",
+      "stance": "support",
+      "reason": "Capturing the opposing queen represents a significant material gain, with the destination being adequately secured by an attacker.",
+      "confidence": 0.9,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "a5c3",
+      "stance": "oppose",
+      "reason": "captures queen; destination has more attackers than defenders",
+      "confidence": 0.6085900000000001,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "a5c3",
+      "stance": "support",
+      "reason": "Captures the opponent's queen, gaining a substantial material advantage and increasing control over the center.",
+      "confidence": 0.9,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "a5c3",
+      "stance": "support",
+      "reason": "Capturing the opponent's queen on c3 is a strong tactical decision that significantly increases material advantage and control. Destination has more attackers than defenders.",
+      "confidence": 0.9,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "a5c3",
+      "stance": "support",
+      "reason": "This move captures the opponent's queen, significantly increasing material advantage and control over the center, with limited responses from the opponent.",
+      "confidence": 0.9,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "a7a6",
+      "stance": "neutral",
+      "reason": "Does not change the tactical situation significantly; the position remains reasonably stable.",
+      "confidence": 0.58,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "a7a6",
+      "stance": "neutral",
+      "reason": "This pawn move does not capture and maintains the position, allowing black to reinforce defenses.",
+      "confidence": 0.592,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "a5c3",
+      "stance": "support",
+      "reason": "Capturing the opponent's queen on c3 is a strong tactical decision that significantly increases material advantage and control. Destination has more attackers than defenders.",
+      "confidence": 0.9,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "a7a6",
+      "stance": "neutral",
+      "reason": "Advances a pawn with no direct tactical impact or threats to the opponent.",
+      "confidence": 0.58,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the pawn on a3 increases material advantage and limits opponent's responses. However, it does not create an immediate tactical threat."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Capturing the queen on c3 gains significant material advantage and directly affects the board control."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.7,
+          "verdict": "neutral",
+          "reason": "The move Qa4 pressures a7 but does not create immediate threats. Direct tactical implications are uncertain."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.58,
+          "verdict": "neutral",
+          "reason": "Advances a pawn without creating direct tactical threats; the position remains stable, with no immediate impact."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the bishop on e7, removing a key piece and gaining material, but does not present immediate threats."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move captures the opponent's queen, significantly increasing material advantage and control over the center. The destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 2,
+          "utility": 0.58,
+          "confidence": 0.58,
+          "verdict": "neutral",
+          "reason": "Advances the queen without creating immediate threats or tactical motifs, leaving the position stable."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 3,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the opponent's queen, gaining a substantial material advantage and increasing control over the center."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.58,
+          "confidence": 0.58,
+          "verdict": "neutral",
+          "reason": "This pawn move does not capture and does not immediately change the tactical situation."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the bishop, gaining material and improving positional safety."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the opponent's pawn, gaining material and placing pressure on the center. However, it is important to note that the location has multiple attacking pieces."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.58,
+          "verdict": "neutral",
+          "reason": "This move does not capture and instead exerts pressure but fails to create an immediate threat or tactical advantage."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 3,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the opponent's queen, providing a significant material advantage. The destination is adequately supported by attackers."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.59,
+          "verdict": "neutral",
+          "reason": "This pawn move does not engage in captures or create immediate threats, simply maintaining the current position."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures an opponent's bishop, achieving a material gain and enhancing knight activity."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the opponent's pawn, gaining material. This move is strong as it pressures the position and does not create immediate weaknesses."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.85,
+          "verdict": "neutral",
+          "reason": "Although this move pressures the pawn on a7, it does not create immediate threats or tactical motifs, reflecting a minor positional preference."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 3,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Capturing the opponent's queen significantly increases material advantage and control over the center, with limited responses from the opponent."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.58,
+          "verdict": "neutral",
+          "reason": "This pawn move does not capture and maintains the position, allowing black to reinforce defenses while not altering tactical situations significantly."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the opponent's bishop, gaining material while simplifying the position. It offers potential for further tactical operations."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "a5a3",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the pawn on a3, maintaining pressure on the position and seizing material advantage."
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Advances the queen to a4; however, it does not create immediate threats or tactical motifs."
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 3,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Captures the opponent's queen, gaining a substantial material advantage and control over the center."
+        },
+        {
+          "move_uci": "a7a6",
+          "rank": 4,
+          "utility": 0.2,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "This pawn move does not capture and maintains the position, allowing the opponent to reinforce defenses."
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 5,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the bishop on e7, consolidating material advantage while removing a key defender."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "a7a6",
+          "rank": 1,
+          "utility": 0.38,
+          "confidence": 0.5920000000000001,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "a5c3",
+          "rank": 2,
+          "utility": 0.3326,
+          "confidence": 0.6085900000000001,
+          "verdict": "oppose",
+          "reason": "captures queen; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c6e7",
+          "rank": 3,
+          "utility": 0.31766666666666665,
+          "confidence": 0.6138166666666667,
+          "verdict": "oppose",
+          "reason": "captures bishop"
+        },
+        {
+          "move_uci": "a5a4",
+          "rank": 4,
+          "utility": 0.281,
+          "confidence": 0.62665,
+          "verdict": "oppose",
+          "reason": "no deterministic forcing feature; positional claim is uncertain"
+        },
+        {
+          "move_uci": "a5a3",
+          "rank": 5,
+          "utility": 0.19531111111111113,
+          "confidence": 0.6566411111111111,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "a5a3",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "a5a3",
+      "tactics": "a5a3",
+      "material": "a5a3",
+      "position": "a5a3",
+      "endgame": "a5a3",
+      "verifier": "a7a6"
+    },
+    "vote_counts": {
+      "a5a3": 5,
+      "a7a6": 1
+    },
+    "borda_scores": {
+      "a5a3": 19.4,
+      "a5c3": 13.4314425,
+      "a5a4": 13.8641625,
+      "a7a6": 8.0745,
+      "c6e7": 1.8069083333333333
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "a5a3",
+  "selected_move_san": "Qxa3",
+  "resulting_fen": "r4rk1/pp2Bppp/2n1b3/2pp4/8/q1Q2NP1/1PP1PP1P/2KR3R w - - 0 16",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "a5c3",
+    "best_score_cp": 546,
+    "selected_score_cp": -462,
+    "centipawn_loss": 1008,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:34:16.701647+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 5,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "a5a3",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 2,
+    "tactical_safety_moves": [
+      "c6e7",
+      "a5a3"
+    ],
+    "initial_vote_counts": {
+      "a5a3": 5,
+      "a7a6": 1
+    },
+    "final_vote_counts": {
+      "a5a3": 5,
+      "a7a6": 1
+    },
+    "initial_agreement": 0.8333333333333334,
+    "final_agreement": 0.8333333333333334,
+    "agreement_delta": 0.0,
+    "initial_vote_entropy": 0.6500224216483541,
+    "final_vote_entropy": 0.6500224216483541,
+    "changed_agents": [],
+    "vote_change_count": 0,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 3200,
+      "invalid_json_count": 0,
+      "prompt_tokens": 70507,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 15.911681599995063
+  }
+}

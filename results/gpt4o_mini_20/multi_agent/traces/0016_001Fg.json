@@ -1,0 +1,1064 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "5r1k/pQR3pp/5rp1/3B4/q2n4/7P/P4PP1/5RK1 b - - 4 30",
+  "side_to_move": "black",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "d4e2",
+      "move_san": "Ne2+",
+      "rationale": "This knight move puts the opponent's king in check. It has only two legal replies (blocked by the rook or moving the king), ensuring immediate pressure on the opponent.",
+      "confidence": 0.9
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "a4a2",
+      "move_san": "Qxa2",
+      "rationale": "Captures a pawn while threatening the knight on d4, potentially leading to material gain. The Knight is under attack while being supported by multiple pieces, ensuring concrete pressure. Follow-up options could include reinforcing the queen or further targeting the knight, making it a strong tactical move. The capturing of the pawn also increases material count favorably for Black.",
+      "confidence": 0.85
+    },
+    {
+      "agent": "material",
+      "move_uci": "f6f5",
+      "move_san": "Rf5",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.6165
+    },
+    {
+      "agent": "position",
+      "move_uci": "f6f5",
+      "move_san": "Rf5",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.5815
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "f6f5",
+      "move_san": "Rf5",
+      "rationale": "destination has at least as many defenders as attackers; endgame specialty has limited phase relevance",
+      "confidence": 0.627
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "d4e2",
+      "move_san": "Ne2+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.59165
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "d4f3",
+      "move_san": "Nf3+",
+      "rationale": "Tactical safety-net: forcing check",
+      "confidence": 0.8
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "f6f2",
+      "move_san": "Rxf2",
+      "rationale": "Tactical safety-net: captures pawn",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "d4e2",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This knight move puts the opponent's king in check. It has only two legal replies (blocked by the rook or moving the king), ensuring immediate pressure on the opponent."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forcing a check provides tactical pressure on the opponent, and it has multiple possible replies, ensuring ongoing engagement with the opponent's pieces."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the pawn increases material advantage while also providing tactical safety-net. It requires an immediate response from the opponent."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 4,
+          "utility": 0.6,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "The destination has at least as many defenders as attackers; however, it does not create immediate threats."
+        },
+        {
+          "move_uci": "a4a2",
+          "rank": 5,
+          "utility": 0.85,
+          "confidence": 0.85,
+          "verdict": "neutral",
+          "reason": "Captures a pawn and threatens the knight on d4, but does not create immediate tactical pressure, potentially allowing the opponent to respond effectively."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d4e2",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This knight move puts the opponent's king in check, forcing it to block with the rook (f8) or move, ensuring immediate pressure."
+        },
+        {
+          "move_uci": "a4a2",
+          "rank": 2,
+          "utility": 0.75,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "This captures a pawn while attacking the knight on d4, contributing to material gain. Multiple pieces support the knight, making follow-up options strong."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn while preventing any immediate threats, thereby reinforcing Black's position."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 4,
+          "utility": 0.45,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Puts the opponent's king in check with a subsequent trade possibility on f3; however, this does not improve material status significantly."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.3,
+          "confidence": 0.5,
+          "verdict": "oppose",
+          "reason": "Staying on f5 provides no material gain and does not contribute to a tactical advantage, as it is outnumbered by defenders."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "a4a2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn (value 1.0) with the queen (value 9.0), increasing material count favorably for Black. The knight on d4 is also under threat, providing potential for further material gain."
+        },
+        {
+          "move_uci": "d4e2",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Puts the opponent's king in check, significantly limiting the opponent's response options. Immediate pressure on the opponent's position is established."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Gives check, but the destination (f3) is vulnerable as multiple pieces can recapture. The defensive state at f3 is less favorable compared to direct captures."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 4,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn, increasing material count while maintaining pressure on the opponent with two attacking pieces on the destination square."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Does not lead to material gain or significant positional advantage, as the destination is defended adequately by the opponent."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "a4a2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "Captures a pawn while threatening the knight on d4, with follow-up options available that increase material advantage."
+        },
+        {
+          "move_uci": "d4e2",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This move puts the opponent's king in check, limiting their options and ensuring immediate pressure."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing a check but allows potential safe responses from the opponent, creating uncertainty."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 4,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn and maintains tactical pressure on the opponent."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.6165,
+          "verdict": "neutral",
+          "reason": "Moves to a defended square, but does not create significant pressure or tactical advantage."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "a4a2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "Captures a pawn and puts the knight under attack, leveraging tactical advantage."
+        },
+        {
+          "move_uci": "d4e2",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "Puts the opponent's king in check with only two legal replies, ensuring immediate pressure."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 3,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forces check, limiting opponent's responses and maintaining tactical pressure."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 4,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn, increasing material advantage while positioning the rook effectively."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Retains control but doesn't exert pressure; defenders equal attackers."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "d4e2",
+          "rank": 1,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 2,
+          "utility": 0.38,
+          "confidence": 0.5920000000000001,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 3,
+          "utility": 0.31720000000000004,
+          "confidence": 0.61398,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "a4a2",
+          "rank": 4,
+          "utility": 0.24371111111111113,
+          "confidence": 0.6397011111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 5,
+          "utility": 0.22831111111111113,
+          "confidence": 0.6450911111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "d4e2",
+      "stance": "support",
+      "reason": "This knight move puts the opponent's king in check, forcing it to block with the rook (f8) or move, ensuring immediate pressure.",
+      "confidence": 0.9,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "d4e2",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check",
+      "confidence": 0.59165,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "a4a2",
+      "stance": "neutral",
+      "reason": "Captures a pawn and threatens the knight on d4, but does not create immediate tactical pressure, potentially allowing the opponent to respond effectively.",
+      "confidence": 0.85,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "a4a2",
+      "stance": "support",
+      "reason": "Captures a pawn (value 1.0) with the queen (value 9.0), increasing material count favorably for Black. The knight on d4 is also under threat, providing potential for further material gain.",
+      "confidence": 0.8,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "a4a2",
+      "stance": "oppose",
+      "reason": "captures pawn; destination has more attackers than defenders",
+      "confidence": 0.6397011111111112,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "f6f5",
+      "stance": "neutral",
+      "reason": "Retains control but doesn't exert pressure; defenders equal attackers.",
+      "confidence": 0.6,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "f6f5",
+      "stance": "neutral",
+      "reason": "Moves to a defended square, but does not create significant pressure or tactical advantage.",
+      "confidence": 0.6165,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "f6f5",
+      "stance": "oppose",
+      "reason": "Staying on f5 provides no material gain and does not contribute to a tactical advantage, as it is outnumbered by defenders.",
+      "confidence": 0.5,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "f6f5",
+      "stance": "neutral",
+      "reason": "Retains control but doesn't exert pressure; defenders equal attackers.",
+      "confidence": 0.6,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "f6f5",
+      "stance": "neutral",
+      "reason": "Does not lead to material gain or significant positional advantage, as the destination is defended adequately by the opponent.",
+      "confidence": 0.6,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "f6f5",
+      "stance": "neutral",
+      "reason": "Moves to a defended square, but does not create significant pressure or tactical advantage.",
+      "confidence": 0.6165,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "d4e2",
+      "stance": "support",
+      "reason": "This knight move puts the opponent's king in check. It has only two legal replies (blocked by the rook or moving the king), ensuring immediate pressure on the opponent.",
+      "confidence": 0.9,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "d4e2",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This knight move puts the opponent's king in check. It has only two legal replies (blocked by the rook or moving the king), ensuring immediate pressure on the opponent."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This knight move also delivers a check, forcing the king's response and maintaining pressure on the position."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Capturing the pawn on f2 maintains material gain while keeping pressure on the position."
+        },
+        {
+          "move_uci": "a4a2",
+          "rank": 4,
+          "utility": 0.85,
+          "confidence": 0.85,
+          "verdict": "neutral",
+          "reason": "Captures a pawn and threatens the knight on d4, but lacks immediate tactical pressure on the opponent."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.6,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "Moves to a supported square but does not create significant pressure or advantage in the current position."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d4e2",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This knight move puts the opponent's king in check. It has only two legal replies (blocked by the rook or moving the king), ensuring immediate tactical pressure."
+        },
+        {
+          "move_uci": "a4a2",
+          "rank": 2,
+          "utility": 0.85,
+          "confidence": 0.85,
+          "verdict": "neutral",
+          "reason": "Captures a pawn while posing a threat to the knight on d4; however, it does not create immediate tactical pressure, allowing for potential effective replies from the opponent."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This knight move checks the opponent's king, compelling a defensive response, thereby exerting tactical pressure."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This rook captures a pawn, increasing material count, and has potential follow-up options, although it does not directly create tactical threats."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.5,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "Moves to a defended square where it does not exert significant pressure or create a tactical advantage, remaining neutral in tactical terms."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "a4a2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a pawn (value 1.0) with the queen (value 9.0), increasing material count favorably for Black. The knight on d4 is under threat, providing potential for further material gain."
+        },
+        {
+          "move_uci": "d4e2",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.59165,
+          "verdict": "support",
+          "reason": "This knight move gives check, forcing the opponent to react, which applies pressure despite it not contributing to material gain directly."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "neutral",
+          "reason": "This knight move gives check, but only offers pressure without capturing material. It does not stabilize Black's position effectively."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 4,
+          "utility": 1.0,
+          "confidence": 0.6,
+          "verdict": "support",
+          "reason": "Captures a pawn while potentially exposing the rook; however, it does not firmly solidify material gains."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.0,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "Moves to a defended square but does not create significant pressure or tactical advantage, as the position remains passive."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "d4e2",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This knight move puts the opponent's king in check. The opponent has only two legal replies, ensuring immediate pressure on them."
+        },
+        {
+          "move_uci": "a4a2",
+          "rank": 2,
+          "utility": 0.7,
+          "confidence": 0.85,
+          "verdict": "neutral",
+          "reason": "Captures a pawn while threatening the knight on d4. However, it does not provide immediate tactical pressure, allowing the opponent effective responses."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 3,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a pawn, providing material gain, but does not create significant pressure on the opponent."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forces the opponent to respond to the check, creating immediate engagement."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.4,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "While it maintains control, it does not create significant pressure and offers no material gain."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "d4e2",
+          "rank": 1,
+          "utility": 0.9,
+          "confidence": 0.9,
+          "verdict": "support",
+          "reason": "This knight move puts the opponent's king in check, forcing immediate responses, thereby applying pressure."
+        },
+        {
+          "move_uci": "a4a2",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.85,
+          "verdict": "support",
+          "reason": "Captures a pawn while threatening the knight, increasing material count favorably for Black."
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a pawn but does not create significant pressure or advantage."
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 4,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing check puts pressure but does not convert into a decisive advantage."
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 5,
+          "utility": 0.6,
+          "confidence": 0.6,
+          "verdict": "oppose",
+          "reason": "Moves to a defended square but does not exert tactical or positional advantage."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "d4e2",
+          "rank": 1,
+          "utility": 0.381,
+          "confidence": 0.59165,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "f6f5",
+          "rank": 2,
+          "utility": 0.38,
+          "confidence": 0.5920000000000001,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "d4f3",
+          "rank": 3,
+          "utility": 0.31720000000000004,
+          "confidence": 0.61398,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "a4a2",
+          "rank": 4,
+          "utility": 0.24371111111111113,
+          "confidence": 0.6397011111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "f6f2",
+          "rank": 5,
+          "utility": 0.22831111111111113,
+          "confidence": 0.6450911111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "d4e2",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "d4e2",
+      "tactics": "d4e2",
+      "material": "a4a2",
+      "position": "d4e2",
+      "endgame": "d4e2",
+      "verifier": "d4e2"
+    },
+    "vote_counts": {
+      "d4e2": 5,
+      "a4a2": 1
+    },
+    "borda_scores": {
+      "d4e2": 21.8853875,
+      "d4f3": 10.256989999999998,
+      "f6f2": 7.549999999999999,
+      "a4a2": 14.334925277777778,
+      "f6f5": 2.694
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "d4e2",
+  "selected_move_san": "Ne2+",
+  "resulting_fen": "5r1k/pQR3pp/5rp1/3B4/q7/7P/P3nPP1/5RK1 w - - 5 31",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d4e2",
+    "best_score_cp": 405,
+    "selected_score_cp": 461,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:40:38.316530+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 5,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "d4e2",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 2,
+    "tactical_safety_moves": [
+      "d4f3",
+      "f6f2"
+    ],
+    "initial_vote_counts": {
+      "d4e2": 3,
+      "a4a2": 3
+    },
+    "final_vote_counts": {
+      "d4e2": 5,
+      "a4a2": 1
+    },
+    "initial_agreement": 0.5,
+    "final_agreement": 0.8333333333333334,
+    "agreement_delta": 0.33333333333333337,
+    "initial_vote_entropy": 1.0,
+    "final_vote_entropy": 0.6500224216483541,
+    "changed_agents": [
+      "endgame",
+      "position"
+    ],
+    "vote_change_count": 2,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 3275,
+      "invalid_json_count": 0,
+      "prompt_tokens": 73172,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 19.186716299998807
+  }
+}

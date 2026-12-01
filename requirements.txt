@@ -1,0 +1,4 @@
+python-chess==1.999
+pydantic>=2.10,<3
+tomli>=2; python_version < "3.11"
+pytest>=8

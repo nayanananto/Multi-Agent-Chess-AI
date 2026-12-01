@@ -1,0 +1,30 @@
+{
+  "signature": "557d0a69ea395706917dea6366734e80f619b4eac0d01813d2187bef43a1e181",
+  "id": "0008Q",
+  "fen": "8/5R2/1p2P3/p4r2/P6p/1P3Pk1/4K3/8 b - - 2 64",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "f5f7",
+    "reason": "Capturing the opponent's rook puts significant pressure on Black, leading to a material advantage and simplifying the position into a winning endgame.",
+    "confidence": 0.9
+  },
+  "runtime_seconds": 1.3030074999987846,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 3129,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 46,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "f5e5",
+    "best_score_cp": 249,
+    "selected_score_cp": -737,
+    "centipawn_loss": 986,
+    "depth": 14,
+    "error": null
+  }
+}

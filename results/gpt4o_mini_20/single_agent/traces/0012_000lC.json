@@ -1,0 +1,30 @@
+{
+  "signature": "0e7d8b5e6f5cdd2252ffb36817b8237427cafb15515fdf5e8f27704181f7f439",
+  "id": "000lC",
+  "fen": "3r3r/pQNk1ppp/1qnR1n2/1B6/8/8/PPP3PP/5R1K b - - 0 19",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "d7d6",
+    "reason": "Kxd6 captures a rook, gaining material advantage and reducing the opponent's offensive potential. It also opens up the position for further tactical opportunities. The king can safely capture without immediate threats, as no checks follow this move.",
+    "confidence": 0.85
+  },
+  "runtime_seconds": 1.5844082000039634,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 755,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 64,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d7d6",
+    "best_score_cp": 368,
+    "selected_score_cp": 415,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  }
+}

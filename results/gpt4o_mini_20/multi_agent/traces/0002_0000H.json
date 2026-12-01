@@ -1,0 +1,973 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "r4rk1/pp3ppp/8/2bqp2Q/3N4/P2Bn2P/1PPN1P2/R1B2RK1 b - - 0 15",
+  "side_to_move": "black",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "d5g2",
+      "move_san": "Qg2#",
+      "rationale": "This move delivers checkmate immediately, as the black king has no legal escape squares and cannot be defended against the queen's attack. The opponent has zero replies to this checkmate.",
+      "confidence": 1.0
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "d5g2",
+      "move_san": "Qg2#",
+      "rationale": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers",
+      "confidence": 0.99
+    },
+    {
+      "agent": "material",
+      "move_uci": "d5g2",
+      "move_san": "Qg2#",
+      "rationale": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers",
+      "confidence": 0.99
+    },
+    {
+      "agent": "position",
+      "move_uci": "d5g2",
+      "move_san": "Qg2#",
+      "rationale": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers",
+      "confidence": 0.99
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "d5g2",
+      "move_san": "Qg2#",
+      "rationale": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers; endgame specialty has limited phase relevance",
+      "confidence": 0.99
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "d5g2",
+      "move_san": "Qg2#",
+      "rationale": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers",
+      "confidence": 0.99
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "d5h1",
+      "move_san": "Qh1+",
+      "rationale": "Tactical safety-net: forcing check",
+      "confidence": 0.8
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "e3f1",
+      "move_san": "Nxf1",
+      "rationale": "Tactical safety-net: captures rook",
+      "confidence": 0.8
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "c5d4",
+      "move_san": "Bxd4",
+      "rationale": "Tactical safety-net: captures knight",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 1.0,
+          "verdict": "support",
+          "reason": "This move delivers checkmate immediately; the black king has no legal escape squares and cannot be defended against the queen's attack."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move forces a check but does not deliver checkmate; it provides a tactical safety-net by checking the opponent."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures a rook and threatens further continuation; however, it does not deliver check or checkmate."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures a knight, gaining material; it does not check or checkmate but maintains pressure on the opponent."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm immediate checkmate; the black king has no legal escape squares."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forcing check; the opponent has limited responses."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the rook, gaining material."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the knight, gaining material."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "This move delivers immediate checkmate, confirming deterministic facts that the black king has no legal escape squares and cannot be defended against the queen's attack."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forces a check, providing a tactical safety-net; however, it does not lead to checkmate immediately."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a rook, providing a material gain, but does not lead to immediate checkmate."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures a knight, securing a material gain, but this move does not lead to an immediate tactical advantage."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 1.0,
+          "verdict": "support",
+          "reason": "This move delivers immediate checkmate as the opponent has no legal replies."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move checks the king, forcing a response, but does not secure immediate victory."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 3,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures the knight but does not lead to a decisive advantage while creating potential weaknesses."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a rook but may not significantly improve the overall position."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 1.0,
+          "verdict": "support",
+          "reason": "This move delivers checkmate immediately; the black king has no legal escape squares."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing a check keeps the initiative, but does not lead to immediate victory."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Capturing the rook gains material but does not immediately threaten checkmate."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 4,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "oppose",
+          "reason": "Capturing the knight is a valid tactical move, but does not improve winning chances significantly."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 2,
+          "utility": 0.3925555555555556,
+          "confidence": 0.5876055555555556,
+          "verdict": "oppose",
+          "reason": "captures knight; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 3,
+          "utility": 0.3326,
+          "confidence": 0.6085900000000001,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 4,
+          "utility": 0.21555555555555556,
+          "confidence": 0.6495555555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "Deterministic facts confirm immediate checkmate; the black king has no legal escape squares.",
+      "confidence": 0.99,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers",
+      "confidence": 0.99,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "This move delivers checkmate immediately; the black king has no legal escape squares and cannot be defended against the queen's attack.",
+      "confidence": 1.0,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "This move delivers immediate checkmate, confirming deterministic facts that the black king has no legal escape squares and cannot be defended against the queen's attack.",
+      "confidence": 0.99,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers",
+      "confidence": 0.99,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "This move delivers checkmate immediately; the black king has no legal escape squares.",
+      "confidence": 1.0,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "This move delivers immediate checkmate as the opponent has no legal replies.",
+      "confidence": 1.0,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "Deterministic facts confirm immediate checkmate; the black king has no legal escape squares.",
+      "confidence": 0.99,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "This move delivers checkmate immediately; the black king has no legal escape squares.",
+      "confidence": 1.0,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "This move delivers immediate checkmate, confirming deterministic facts that the black king has no legal escape squares and cannot be defended against the queen's attack.",
+      "confidence": 0.99,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "This move delivers immediate checkmate as the opponent has no legal replies.",
+      "confidence": 1.0,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "d5g2",
+      "stance": "support",
+      "reason": "This move delivers checkmate immediately; the black king has no legal escape squares and cannot be defended against the queen's attack.",
+      "confidence": 1.0,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 1.0,
+          "verdict": "support",
+          "reason": "This move delivers checkmate immediately; the black king has no legal escape squares and cannot be defended against the queen's attack."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forcing check; the opponent has only one legal reply which is to capture the queen."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Tactical safety-net: captures rook, creating a material advantage."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 4,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Tactical safety-net: captures knight, maintaining pressure on the opponent."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 1.0,
+          "verdict": "support",
+          "reason": "This move delivers immediate checkmate; the black king has no legal escape squares."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forces check but does not lead to an immediate mate; black has one legal reply."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a rook, gaining material, but does not create an immediate tactical threat."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a knight; however, it does not lead to a direct advantage or threats thereafter."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "c5d4",
+          "rank": 1,
+          "utility": 0.1,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "This move captures a knight, potentially resulting in a stable material gain, yet does not create a decisive advantage."
+        },
+        {
+          "move_uci": "d5g2",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 1.0,
+          "verdict": "support",
+          "reason": "This move delivers immediate checkmate, as the black king has no legal escape squares."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 3,
+          "utility": 0.4,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check, but does not lead to checkmate and is a forcing move."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 4,
+          "utility": 0.3,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures a rook, which is a material gain but does not create an immediate threat of checkmate."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 1.0,
+          "verdict": "support",
+          "reason": "This move delivers immediate checkmate as the opponent has no legal replies."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Forcing check to maintain pressure, but does not lead to immediate victory."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a rook, improving material but not immediately impactful to the safety of the king."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 4,
+          "utility": 0.7,
+          "confidence": 0.8,
+          "verdict": "oppose",
+          "reason": "While it captures a knight, it does not deliver a decisive advantage and removes a defender from the bishop's position."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 1.0,
+          "verdict": "support",
+          "reason": "This move delivers immediate checkmate; the black king has no legal escape squares."
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 2,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Forces a check, providing tactical pressure."
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the rook, gaining material advantage."
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 4,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "Captures the knight, maintaining material balance."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "d5g2",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.99,
+          "verdict": "support",
+          "reason": "deterministic facts confirm immediate checkmate; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "c5d4",
+          "rank": 2,
+          "utility": 0.3925555555555556,
+          "confidence": 0.5876055555555556,
+          "verdict": "oppose",
+          "reason": "captures knight; destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "d5h1",
+          "rank": 3,
+          "utility": 0.3326,
+          "confidence": 0.6085900000000001,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "e3f1",
+          "rank": 4,
+          "utility": 0.21555555555555556,
+          "confidence": 0.6495555555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "d5g2",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "d5g2",
+      "tactics": "d5g2",
+      "material": "c5d4",
+      "position": "d5g2",
+      "endgame": "d5g2",
+      "verifier": "d5g2"
+    },
+    "vote_counts": {
+      "d5g2": 5,
+      "c5d4": 1
+    },
+    "borda_scores": {
+      "d5g2": 16.9925,
+      "d5h1": 9.4521475,
+      "e3f1": 3.8,
+      "c5d4": 4.643802777777777
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "d5g2",
+  "selected_move_san": "Qg2#",
+  "resulting_fen": "r4rk1/pp3ppp/8/2b1p2Q/3N4/P2Bn2P/1PPN1Pq1/R1B2RK1 w - - 1 16",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d5g2",
+    "best_score_cp": 99999,
+    "selected_score_cp": 100000,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:32:50.538639+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 4,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "d5g2",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 3,
+    "tactical_safety_moves": [
+      "d5h1",
+      "e3f1",
+      "c5d4"
+    ],
+    "initial_vote_counts": {
+      "d5g2": 6
+    },
+    "final_vote_counts": {
+      "d5g2": 5,
+      "c5d4": 1
+    },
+    "initial_agreement": 1.0,
+    "final_agreement": 0.8333333333333334,
+    "agreement_delta": -0.16666666666666663,
+    "initial_vote_entropy": 0.0,
+    "final_vote_entropy": 0.6500224216483541,
+    "changed_agents": [
+      "material"
+    ],
+    "vote_change_count": 1,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 3968,
+      "completion_tokens": 2393,
+      "invalid_json_count": 0,
+      "prompt_tokens": 78407,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 16.14727209999546
+  }
+}

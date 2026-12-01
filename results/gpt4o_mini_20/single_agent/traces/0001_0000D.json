@@ -1,0 +1,30 @@
+{
+  "signature": "d55f6f515849b39b85d4f46705fe899c8d2e697ef675b3d11544e1312c45211a",
+  "id": "0000D",
+  "fen": "5rk1/1p3ppp/pq1Q1b2/8/8/1P3N2/P4PPP/3R2K1 b - - 3 27",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "b6f2",
+    "reason": "This move allows Black to check the white king while simultaneously attacking the f3-knight, creating a dual threat. The check must be addressed, potentially leading to a favorable exchange for Black, as White has limited options to defend without losing material.",
+    "confidence": 0.9
+  },
+  "runtime_seconds": 2.5191348000007565,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 6258,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 68,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "f8d8",
+    "best_score_cp": 412,
+    "selected_score_cp": -671,
+    "centipawn_loss": 1083,
+    "depth": 14,
+    "error": null
+  }
+}

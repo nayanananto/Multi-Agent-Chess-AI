@@ -1,0 +1,653 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "3r3r/pQNk1ppp/1qnR1n2/1B6/8/8/PPP3PP/5R1K b - - 0 19",
+  "side_to_move": "black",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "d7d6",
+      "move_san": "Kxd6",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.6436444444444445
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "d7d6",
+      "move_san": "Kxd6",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.6095
+    },
+    {
+      "agent": "material",
+      "move_uci": "d7d6",
+      "move_san": "Kxd6",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.566138888888889
+    },
+    {
+      "agent": "position",
+      "move_uci": "d7d6",
+      "move_san": "Kxd6",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.5941388888888889
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "d7d6",
+      "move_san": "Kxd6",
+      "rationale": "captures rook; destination has at least as many defenders as attackers; endgame specialty has limited phase relevance",
+      "confidence": 0.6162666666666667
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "d7d6",
+      "move_san": "Kxd6",
+      "rationale": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.5956555555555556
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.6436444444444445,
+          "confidence": 0.6436444444444445,
+          "verdict": "neutral",
+          "reason": "Captures rook; destination has at least as many defenders as attackers. No immediate check or mating threat present."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.5,
+          "confidence": 0.6095,
+          "verdict": "support",
+          "reason": "This move captures the rook on d6, creating a material gain. The destination d6 has one defender (a knight) and no attackers from the opponent. This aligns with tactical motifs, specifically a direct gain without immediate counter-threats."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.6436444444444445,
+          "verdict": "support",
+          "reason": "Capture the rook, with the destination having equal defenders. Yet, potential counterplay by White exists."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.6095,
+          "verdict": "support",
+          "reason": "This move captures a rook, improving material balance. The destination square is defended by one piece (King) against no attackers, thus it provides safety for the King. However, it does not sufficiently improve coordination or create lasting weaknesses in the position."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.6436,
+          "verdict": "support",
+          "reason": "Captures the rook on d6, allowing for greater control of the board by removing a significant threat. The destination square d6 has at least as many defenders (king) as attackers (rook), making this a safe capture."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.3695555555555556,
+          "confidence": 0.5956555555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has at least as many defenders as attackers"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "d7d6",
+      "stance": "support",
+      "reason": "This move captures the rook on d6, creating a material gain. The destination d6 has one defender (a knight) and no attackers from the opponent. This aligns with tactical motifs, specifically a direct gain without immediate counter-threats.",
+      "confidence": 0.6095,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "d7d6",
+      "stance": "oppose",
+      "reason": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.5956555555555556,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "d7d6",
+      "stance": "neutral",
+      "reason": "Captures rook; destination has at least as many defenders as attackers. No immediate check or mating threat present.",
+      "confidence": 0.6436444444444445,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "d7d6",
+      "stance": "support",
+      "reason": "Capture the rook, with the destination having equal defenders. Yet, potential counterplay by White exists.",
+      "confidence": 0.6436444444444445,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "d7d6",
+      "stance": "oppose",
+      "reason": "captures rook; destination has at least as many defenders as attackers",
+      "confidence": 0.5956555555555556,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "d7d6",
+      "stance": "support",
+      "reason": "Captures the rook on d6, allowing for greater control of the board by removing a significant threat. The destination square d6 has at least as many defenders (king) as attackers (rook), making this a safe capture.",
+      "confidence": 0.6436,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "d7d6",
+      "stance": "support",
+      "reason": "This move captures a rook, improving material balance. The destination square is defended by one piece (King) against no attackers, thus it provides safety for the King. However, it does not sufficiently improve coordination or create lasting weaknesses in the position.",
+      "confidence": 0.6095,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "d7d6",
+      "stance": "support",
+      "reason": "This move captures the rook on d6, creating a material gain. The destination d6 has one defender (a knight) and no attackers from the opponent. This aligns with tactical motifs, specifically a direct gain without immediate counter-threats.",
+      "confidence": 0.6095,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "d7d6",
+      "stance": "support",
+      "reason": "Captures the rook on d6, allowing for greater control of the board by removing a significant threat. The destination square d6 has at least as many defenders (king) as attackers (rook), making this a safe capture.",
+      "confidence": 0.6436,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "d7d6",
+      "stance": "support",
+      "reason": "Capture the rook, with the destination having equal defenders. Yet, potential counterplay by White exists.",
+      "confidence": 0.6436444444444445,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "d7d6",
+      "stance": "support",
+      "reason": "This move captures a rook, improving material balance. The destination square is defended by one piece (King) against no attackers, thus it provides safety for the King. However, it does not sufficiently improve coordination or create lasting weaknesses in the position.",
+      "confidence": 0.6095,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "d7d6",
+      "stance": "neutral",
+      "reason": "Captures rook; destination has at least as many defenders as attackers. No immediate check or mating threat present.",
+      "confidence": 0.6436444444444445,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.6436444444444445,
+          "verdict": "support",
+          "reason": "Captures a rook, improving material balance. The destination square (d6) is defended by the king and has no attackers, hence it is a safe capture."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.6095,
+          "verdict": "support",
+          "reason": "Captures the rook on d6; destination is defended by the King while facing no immediate attacks, aligning with the tactical motive of a safe capture."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.6436444444444445,
+          "verdict": "support",
+          "reason": "This move captures a rook on d6, which results in a material gain. The destination square d6 has one defender (King) against no attackers, thus ensuring the safety of the move. As per my analysis rubric, this move accounts for stable material gain."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.6436444444444445,
+          "confidence": 0.6436444444444445,
+          "verdict": "support",
+          "reason": "Captures the rook on d6, which improves material balance. The destination square d6 is defended by the king and has no attackers, providing safety for the king. However, it does not significantly improve coordination or create lasting weaknesses in the position."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.6436444444444445,
+          "verdict": "support",
+          "reason": "This captures the rook on d6. The destination square d6 has one defender (the king) and no attackers, making the capture safe."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "d7d6",
+          "rank": 1,
+          "utility": 0.3695555555555556,
+          "confidence": 0.5956555555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has at least as many defenders as attackers"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "d7d6",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "d7d6",
+      "tactics": "d7d6",
+      "material": "d7d6",
+      "position": "d7d6",
+      "endgame": "d7d6",
+      "verifier": "d7d6"
+    },
+    "vote_counts": {
+      "d7d6": 6
+    },
+    "borda_scores": {
+      "d7d6": 0.0
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "d7d6",
+  "selected_move_san": "Kxd6",
+  "resulting_fen": "3r3r/pQN2ppp/1qnk1n2/1B6/8/8/PPP3PP/5R1K w - - 0 20",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d7d6",
+    "best_score_cp": 368,
+    "selected_score_cp": 415,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:39:27.345867+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 1,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "d7d6",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 0,
+    "tactical_safety_moves": [],
+    "initial_vote_counts": {
+      "d7d6": 6
+    },
+    "final_vote_counts": {
+      "d7d6": 6
+    },
+    "initial_agreement": 1.0,
+    "final_agreement": 1.0,
+    "agreement_delta": 0.0,
+    "initial_vote_entropy": 0.0,
+    "final_vote_entropy": 0.0,
+    "changed_agents": [],
+    "vote_change_count": 0,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 1223,
+      "invalid_json_count": 0,
+      "prompt_tokens": 23567,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 7.827079299997422
+  }
+}

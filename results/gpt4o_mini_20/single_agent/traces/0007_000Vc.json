@@ -1,0 +1,30 @@
+{
+  "signature": "293facd57b509b05fa9e17291511e502cb36a824e2a1ff38901e97ba05e84125",
+  "id": "000Vc",
+  "fen": "8/8/4k1p1/2KpP2P/5P2/8/8/8 b - - 0 53",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "d5d4",
+    "reason": "Playing d4 advances the pawn, creating a passed pawn that is a significant endgame advantage. It restricts the opposing king's mobility and prepares for potential promotion while maintaining pressure against the opponent's position.",
+    "confidence": 0.8
+  },
+  "runtime_seconds": 1.734839099997771,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 1562,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 60,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "g6h5",
+    "best_score_cp": 511,
+    "selected_score_cp": -745,
+    "centipawn_loss": 1256,
+    "depth": 14,
+    "error": null
+  }
+}

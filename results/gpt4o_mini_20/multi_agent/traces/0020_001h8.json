@@ -1,0 +1,854 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "2r3k1/2r4p/4p1p1/1p1q1pP1/p2P1P1Q/P6R/4bB2/2R3K1 w - - 6 35",
+  "side_to_move": "white",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "h4h7",
+      "move_san": "Qxh7+",
+      "rationale": "deterministic facts confirm check; captures pawn; destination has more attackers than defenders",
+      "confidence": 0.5782488888888889
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "h4h7",
+      "move_san": "Qxh7+",
+      "rationale": "deterministic facts confirm check; captures pawn; destination has more attackers than defenders",
+      "confidence": 0.5899000000000001
+    },
+    {
+      "agent": "material",
+      "move_uci": "c1c7",
+      "move_san": "Rxc7",
+      "rationale": "captures rook; destination has more attackers than defenders",
+      "confidence": 0.5855638888888889
+    },
+    {
+      "agent": "position",
+      "move_uci": "f2e1",
+      "move_san": "Be1",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.5946250000000001
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "c1c7",
+      "move_san": "Rxc7",
+      "rationale": "captures rook; destination has more attackers than defenders; endgame specialty has limited phase relevance",
+      "confidence": 0.6318066666666667
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "f2e1",
+      "move_san": "Be1",
+      "rationale": "destination has at least as many defenders as attackers",
+      "confidence": 0.60355
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "h4h7",
+          "rank": 1,
+          "utility": 0.578,
+          "confidence": 0.578,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm check; captures pawn; destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "c1c7",
+          "rank": 2,
+          "utility": 0.585,
+          "confidence": 0.585,
+          "verdict": "support",
+          "reason": "Captures rook; destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 3,
+          "utility": 0.594,
+          "confidence": 0.594,
+          "verdict": "oppose",
+          "reason": "Destination has at least as many defenders as attackers."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "c1c7",
+          "rank": 1,
+          "utility": 0.585,
+          "confidence": 0.585,
+          "verdict": "support",
+          "reason": "Captures opponent's rook; destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 2,
+          "utility": 0.589,
+          "confidence": 0.589,
+          "verdict": "support",
+          "reason": "Gives check and captures a pawn; destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.594,
+          "verdict": "oppose",
+          "reason": "Destination has at least as many defenders as attackers, thus does not create a tactical advantage."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "c1c7",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.5855638888888889,
+          "verdict": "support",
+          "reason": "Captures rook; the destination has more attackers than defenders (1 vs 0) and denies opponent's recapture."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.5946250000000001,
+          "verdict": "neutral",
+          "reason": "The move does not capture; the destination has at least as many defenders as attackers (2 vs 0) but not contributing to material gain."
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.5782488888888889,
+          "verdict": "oppose",
+          "reason": "Captures pawn; destination has more attackers (2) than defenders (1), but it does not provide material stability compared to the rook capture."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "c1c7",
+          "rank": 1,
+          "utility": 0.7,
+          "confidence": 0.58,
+          "verdict": "support",
+          "reason": "Captures an opponent's rook, improving material balance and control of the c-file."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 2,
+          "utility": 0.4,
+          "confidence": 0.59,
+          "verdict": "neutral",
+          "reason": "Moves bishop to a safe square with no immediate threat, maintaining defense without creating weaknesses."
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 3,
+          "utility": 0.2,
+          "confidence": 0.59,
+          "verdict": "oppose",
+          "reason": "Though it gives a check, it captures a pawn without significant advantage; may allow opponent to respond effectively."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "h4h7",
+          "rank": 1,
+          "utility": 1.0,
+          "confidence": 0.5782488888888889,
+          "verdict": "support",
+          "reason": "This move captures a pawn and gives check. The destination has more attackers (Queen, Rook) than defenders (Pawn)."
+        },
+        {
+          "move_uci": "c1c7",
+          "rank": 2,
+          "utility": 1.0,
+          "confidence": 0.6318066666666667,
+          "verdict": "support",
+          "reason": "This move captures a rook, increasing material advantage. The destination has more attackers (Rook) than defenders (none)."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.5946250000000001,
+          "verdict": "neutral",
+          "reason": "The move places the bishop on e1; however, the destination has at least as many defenders (Bishop) as attackers (none). This does not enhance active piece play significantly."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "f2e1",
+          "rank": 1,
+          "utility": 0.34700000000000003,
+          "confidence": 0.60355,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 2,
+          "utility": 0.3283111111111111,
+          "confidence": 0.6100911111111111,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; captures pawn; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c1c7",
+          "rank": 3,
+          "utility": 0.2881555555555556,
+          "confidence": 0.6241455555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "h4h7",
+      "stance": "support",
+      "reason": "Gives check and captures a pawn; destination has more attackers than defenders.",
+      "confidence": 0.589,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "h4h7",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check; captures pawn; destination has more attackers than defenders",
+      "confidence": 0.6100911111111111,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "h4h7",
+      "stance": "support",
+      "reason": "Deterministic facts confirm check; captures pawn; destination has more attackers than defenders.",
+      "confidence": 0.578,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "h4h7",
+      "stance": "oppose",
+      "reason": "Captures pawn; destination has more attackers (2) than defenders (1), but it does not provide material stability compared to the rook capture.",
+      "confidence": 0.5782488888888889,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "h4h7",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check; captures pawn; destination has more attackers than defenders",
+      "confidence": 0.6100911111111111,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "c1c7",
+      "stance": "support",
+      "reason": "This move captures a rook, increasing material advantage. The destination has more attackers (Rook) than defenders (none).",
+      "confidence": 0.6318066666666667,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "c1c7",
+      "stance": "support",
+      "reason": "Captures an opponent's rook, improving material balance and control of the c-file.",
+      "confidence": 0.58,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "c1c7",
+      "stance": "support",
+      "reason": "Captures opponent's rook; destination has more attackers than defenders.",
+      "confidence": 0.585,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "f2e1",
+      "stance": "neutral",
+      "reason": "The move places the bishop on e1; however, the destination has at least as many defenders (Bishop) as attackers (none). This does not enhance active piece play significantly.",
+      "confidence": 0.5946250000000001,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "f2e1",
+      "stance": "neutral",
+      "reason": "The move does not capture; the destination has at least as many defenders as attackers (2 vs 0) but not contributing to material gain.",
+      "confidence": 0.5946250000000001,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "c1c7",
+      "stance": "support",
+      "reason": "Captures an opponent's rook, improving material balance and control of the c-file.",
+      "confidence": 0.58,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "f2e1",
+      "stance": "oppose",
+      "reason": "Destination has at least as many defenders as attackers.",
+      "confidence": 0.594,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "c1c7",
+          "rank": 1,
+          "utility": 0.6318,
+          "confidence": 0.6318,
+          "verdict": "support",
+          "reason": "Captures an opponent's rook, increasing material advantage. The destination has more attackers (Rook) than defenders (none)."
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 2,
+          "utility": 0.5782,
+          "confidence": 0.5782,
+          "verdict": "support",
+          "reason": "Deterministic facts confirm check; captures pawn; destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 3,
+          "utility": 0.5946,
+          "confidence": 0.5946,
+          "verdict": "neutral",
+          "reason": "The move places the bishop on e1; however, the destination has at least as many defenders (Bishop) as attackers (none). This does not enhance active piece play significantly."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "c1c7",
+          "rank": 1,
+          "utility": 0.585,
+          "confidence": 0.585,
+          "verdict": "support",
+          "reason": "Captures opponent's rook; destination has more attackers (Rook) than defenders (none)."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 2,
+          "utility": 0.594,
+          "confidence": 0.594,
+          "verdict": "neutral",
+          "reason": "Destination has at least as many defenders (Bishop) as attackers (none); does not enhance active piece play significantly."
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 3,
+          "utility": 0.578,
+          "confidence": 0.578,
+          "verdict": "neutral",
+          "reason": "Deterministic facts confirm check; captures pawn; destination has more attackers than defenders, but does not provide significant material stability compared to rook capture."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "c1c7",
+          "rank": 1,
+          "utility": 0.5,
+          "confidence": 0.58,
+          "verdict": "support",
+          "reason": "Captures opponent's rook, improving material balance and control of the c-file."
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 2,
+          "utility": 0.1,
+          "confidence": 0.578,
+          "verdict": "oppose",
+          "reason": "Captures pawn but does not provide stable material gain compared to the rook capture."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.594,
+          "verdict": "neutral",
+          "reason": "The move does not capture; the destination has at least as many defenders as attackers but does not contribute to material gain."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "c1c7",
+          "rank": 1,
+          "utility": 0.58,
+          "confidence": 0.58,
+          "verdict": "support",
+          "reason": "Captures an opponent's rook, improving material balance and control of the c-file."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.594,
+          "verdict": "neutral",
+          "reason": "The move does not capture; the destination has at least as many defenders as attackers but does not contribute to material gain."
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.578,
+          "verdict": "oppose",
+          "reason": "Captures pawn; destination has more attackers than defenders, but offers less material stability compared to the rook capture."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "c1c7",
+          "rank": 1,
+          "utility": 0.6318,
+          "confidence": 0.6318,
+          "verdict": "support",
+          "reason": "Captures an opponent's rook, significantly increasing material advantage and controlling the c-file."
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 2,
+          "utility": 0.5782,
+          "confidence": 0.5782,
+          "verdict": "support",
+          "reason": "Gives check and captures a pawn; destination has more attackers than defenders."
+        },
+        {
+          "move_uci": "f2e1",
+          "rank": 3,
+          "utility": 0.5946,
+          "confidence": 0.5946,
+          "verdict": "neutral",
+          "reason": "The move places the bishop on e1; however, the destination has at least as many defenders as attackers, making it a less favorable choice."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "f2e1",
+          "rank": 1,
+          "utility": 0.34700000000000003,
+          "confidence": 0.60355,
+          "verdict": "oppose",
+          "reason": "destination has at least as many defenders as attackers"
+        },
+        {
+          "move_uci": "h4h7",
+          "rank": 2,
+          "utility": 0.3283111111111111,
+          "confidence": 0.6100911111111111,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check; captures pawn; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "c1c7",
+          "rank": 3,
+          "utility": 0.2881555555555556,
+          "confidence": 0.6241455555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "c1c7",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "c1c7",
+      "tactics": "c1c7",
+      "material": "c1c7",
+      "position": "c1c7",
+      "endgame": "c1c7",
+      "verifier": "f2e1"
+    },
+    "vote_counts": {
+      "c1c7": 5,
+      "f2e1": 1
+    },
+    "borda_scores": {
+      "c1c7": 9.0043,
+      "h4h7": 3.5861227777777778,
+      "f2e1": 3.598775
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "c1c7",
+  "selected_move_san": "Rxc7",
+  "resulting_fen": "2r3k1/2R4p/4p1p1/1p1q1pP1/p2P1P1Q/P6R/4bB2/6K1 b - - 0 35",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "h4h7",
+    "best_score_cp": 325,
+    "selected_score_cp": -307,
+    "centipawn_loss": 632,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:41:32.745836+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 3,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "c1c7",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 0,
+    "tactical_safety_moves": [],
+    "initial_vote_counts": {
+      "h4h7": 2,
+      "c1c7": 3,
+      "f2e1": 1
+    },
+    "final_vote_counts": {
+      "c1c7": 5,
+      "f2e1": 1
+    },
+    "initial_agreement": 0.5,
+    "final_agreement": 0.8333333333333334,
+    "agreement_delta": 0.33333333333333337,
+    "initial_vote_entropy": 0.9206198357143051,
+    "final_vote_entropy": 0.6500224216483541,
+    "changed_agents": [
+      "endgame",
+      "forcing"
+    ],
+    "vote_change_count": 2,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 2170,
+      "invalid_json_count": 0,
+      "prompt_tokens": 54772,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 14.294118600002548
+  }
+}

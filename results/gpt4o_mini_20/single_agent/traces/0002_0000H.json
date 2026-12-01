@@ -1,0 +1,30 @@
+{
+  "signature": "f230faddb1b37f8bb7c3d0f3666e45f2bc1c9daf2f3d651edb3dc0721391bd0b",
+  "id": "0000H",
+  "fen": "r4rk1/pp3ppp/8/2bqp2Q/3N4/P2Bn2P/1PPN1P2/R1B2RK1 b - - 0 15",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "d5g2",
+    "reason": "This move delivers checkmate by utilizing the queen's power on g2, trapping the opponent's king without escape options.",
+    "confidence": 0.95
+  },
+  "runtime_seconds": 1.5455452999958652,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 9097,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 43,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d5g2",
+    "best_score_cp": 99999,
+    "selected_score_cp": 100000,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  }
+}

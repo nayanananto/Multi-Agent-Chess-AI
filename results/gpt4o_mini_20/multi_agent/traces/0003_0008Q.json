@@ -1,0 +1,856 @@
+{
+  "trace_version": "1.3",
+  "initial_fen": "8/5R2/1p2P3/p4r2/P6p/1P3Pk1/4K3/8 b - - 2 64",
+  "side_to_move": "black",
+  "provider": "openai",
+  "communication_edges": [
+    {
+      "source": "forcing",
+      "target": "tactics",
+      "relations": [
+        "forcing_sequence"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "forcing",
+      "target": "verifier",
+      "relations": [
+        "verify_forced_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "tactics",
+      "target": "material",
+      "relations": [
+        "tactical_material_trade"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "tactics",
+      "target": "verifier",
+      "relations": [
+        "verify_tactical_claim"
+      ],
+      "strength": 2.0
+    },
+    {
+      "source": "material",
+      "target": "position",
+      "relations": [
+        "material_position_tradeoff"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "material",
+      "target": "endgame",
+      "relations": [
+        "conversion_tradeoff"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "endgame",
+      "relations": [
+        "phase_transition"
+      ],
+      "strength": 1.5
+    },
+    {
+      "source": "position",
+      "target": "verifier",
+      "relations": [
+        "verify_positional_claim"
+      ],
+      "strength": 1.0
+    },
+    {
+      "source": "endgame",
+      "target": "verifier",
+      "relations": [
+        "verify_endgame_claim"
+      ],
+      "strength": 2.0
+    }
+  ],
+  "proposals": [
+    {
+      "agent": "forcing",
+      "move_uci": "f5e5",
+      "move_san": "Re5+",
+      "rationale": "This move forces the opponent to respond to the check, capturing crucial tempo and limiting their options. The opponent has only a few legal replies to this check, making it a forcing move.",
+      "confidence": 0.8
+    },
+    {
+      "agent": "tactics",
+      "move_uci": "f5e5",
+      "move_san": "Re5+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.57975
+    },
+    {
+      "agent": "material",
+      "move_uci": "f5f7",
+      "move_san": "Rxf7",
+      "rationale": "captures rook; destination has more attackers than defenders",
+      "confidence": 0.5785638888888889
+    },
+    {
+      "agent": "position",
+      "move_uci": "f5e5",
+      "move_san": "Re5+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.570125
+    },
+    {
+      "agent": "endgame",
+      "move_uci": "f5e5",
+      "move_san": "Re5+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.5556000000000001
+    },
+    {
+      "agent": "verifier",
+      "move_uci": "f5e5",
+      "move_san": "Re5+",
+      "rationale": "deterministic facts confirm check",
+      "confidence": 0.5881500000000001
+    },
+    {
+      "agent": "forcing",
+      "move_uci": "f5f3",
+      "move_san": "Rxf3",
+      "rationale": "Tactical safety-net: captures pawn",
+      "confidence": 0.8
+    }
+  ],
+  "initial_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check; the opponent is forced to respond, limiting their options."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 2,
+          "utility": 0.6,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move captures a pawn but does not give check; it provides tactical safety."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.578,
+          "verdict": "support",
+          "reason": "This move captures the rook, but it does not give check and ultimately does not force the opponent's response."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This rook move gives check, forcing the opponent to respond. This limits their options and captures tempo, confirming its tactical claim."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.6,
+          "confidence": 0.5786,
+          "verdict": "support",
+          "reason": "This rook captures an opponent's rook, which is a valuable material gain. The destination is unprotected, confirming a clear tactical advantage."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.5,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "This move captures a pawn but does not check the opponent. While beneficial material-wise, it doesn't impose immediate tactical pressure."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check, forcing a response from the opponent and limiting their options, which captures crucial tempo."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.5786,
+          "verdict": "support",
+          "reason": "This move captures the opponent's rook. The destination is not defended, and the attack on the opponent's pieces increases material advantage."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "This move captures a pawn but does not provide immediate advantage and leaves the rook less active."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.3,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check to the opponent, capturing tempo and limiting their responses, creating urgency in their position."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.5,
+          "confidence": 0.578,
+          "verdict": "support",
+          "reason": "Captures the opponent's rook, significantly improving material advantage and attacking position, but it allows the opponent to respond."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.4,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a pawn, which can improve material balance, but it is a less decisive move than those that directly apply pressure."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check, forcing a response from the opponent and capturing crucial tempo."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.5786,
+          "confidence": 0.5786,
+          "verdict": "neutral",
+          "reason": "Capturing the rook can potentially shift the material balance, but it does not directly address immediate threats."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "oppose",
+          "reason": "Capturing a pawn gains material, but it does not impact the king's activity or address the opponent's counterplay effectively."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.391,
+          "confidence": 0.5881500000000001,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.2881555555555556,
+          "confidence": 0.6241455555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.22831111111111113,
+          "confidence": 0.6450911111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "tactics",
+      "recipient": "forcing",
+      "candidate_move": "f5e5",
+      "stance": "support",
+      "reason": "This rook move gives check, forcing the opponent to respond. This limits their options and captures tempo, confirming its tactical claim.",
+      "confidence": 0.8,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "forcing",
+      "candidate_move": "f5e5",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check",
+      "confidence": 0.5881500000000001,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "tactics",
+      "candidate_move": "f5e5",
+      "stance": "support",
+      "reason": "This move gives check; the opponent is forced to respond, limiting their options.",
+      "confidence": 0.8,
+      "relation": "forcing_sequence",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "tactics",
+      "candidate_move": "f5e5",
+      "stance": "support",
+      "reason": "This move gives check, forcing a response from the opponent and limiting their options, which captures crucial tempo.",
+      "confidence": 0.8,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "verifier",
+      "recipient": "tactics",
+      "candidate_move": "f5e5",
+      "stance": "oppose",
+      "reason": "deterministic facts confirm check",
+      "confidence": 0.5881500000000001,
+      "relation": "verify_tactical_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "material",
+      "candidate_move": "f5f7",
+      "stance": "neutral",
+      "reason": "Capturing the rook can potentially shift the material balance, but it does not directly address immediate threats.",
+      "confidence": 0.5786,
+      "relation": "conversion_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "material",
+      "candidate_move": "f5f7",
+      "stance": "support",
+      "reason": "Captures the opponent's rook, significantly improving material advantage and attacking position, but it allows the opponent to respond.",
+      "confidence": 0.578,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "tactics",
+      "recipient": "material",
+      "candidate_move": "f5f7",
+      "stance": "support",
+      "reason": "This rook captures an opponent's rook, which is a valuable material gain. The destination is unprotected, confirming a clear tactical advantage.",
+      "confidence": 0.5786,
+      "relation": "tactical_material_trade",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "endgame",
+      "recipient": "position",
+      "candidate_move": "f5e5",
+      "stance": "support",
+      "reason": "This move gives check, forcing a response from the opponent and capturing crucial tempo.",
+      "confidence": 0.8,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "material",
+      "recipient": "position",
+      "candidate_move": "f5e5",
+      "stance": "support",
+      "reason": "This move gives check, forcing a response from the opponent and limiting their options, which captures crucial tempo.",
+      "confidence": 0.8,
+      "relation": "material_position_tradeoff",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "position",
+      "recipient": "endgame",
+      "candidate_move": "f5e5",
+      "stance": "support",
+      "reason": "This move gives check to the opponent, capturing tempo and limiting their responses, creating urgency in their position.",
+      "confidence": 0.8,
+      "relation": "phase_transition",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    },
+    {
+      "sender": "forcing",
+      "recipient": "verifier",
+      "candidate_move": "f5e5",
+      "stance": "support",
+      "reason": "This move gives check; the opponent is forced to respond, limiting their options.",
+      "confidence": 0.8,
+      "relation": "verify_forced_claim",
+      "evidence": {},
+      "alternative_move": null,
+      "counterargument": null
+    }
+  ],
+  "final_ballots": [
+    {
+      "agent": "forcing",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check, forcing the opponent to respond. The opponent has limited replies, confirming this as a forcing move."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.578,
+          "confidence": 0.578,
+          "verdict": "support",
+          "reason": "Capturing the opponent's rook improves material advantage. However, it provides the opponent with tactical responses."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "oppose",
+          "reason": "While it captures a pawn, this move does not give check and leaves opportunities for the opponent to respond unfavorably."
+        }
+      ]
+    },
+    {
+      "agent": "tactics",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check, forcing a response from the opponent and capturing crucial tempo."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.5786,
+          "confidence": 0.5786,
+          "verdict": "support",
+          "reason": "Captures an opponent's rook, which is a valuable material gain. The destination is unprotected, confirming a clear tactical advantage."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.0,
+          "verdict": "neutral",
+          "reason": "Captures a pawn but does not create a forcing situation; lacks immediate tactical advantage."
+        }
+      ]
+    },
+    {
+      "agent": "material",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check, forcing a response from the opponent and limiting their options, which captures crucial tempo."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.0,
+          "confidence": 0.578,
+          "verdict": "support",
+          "reason": "Captures the opponent's rook, significantly improving material advantage and attacking position, although it allows the opponent to respond."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.0,
+          "confidence": 0.8,
+          "verdict": "neutral",
+          "reason": "Captures a pawn, providing material gain, but lacks the immediate strategic impact of the other moves."
+        }
+      ]
+    },
+    {
+      "agent": "position",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check, forcing a response from the opponent and limiting their options, capturing crucial tempo."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.578,
+          "confidence": 0.578,
+          "verdict": "support",
+          "reason": "Captures the opponent's rook, significantly improving material advantage and attacking position, but it allows the opponent to respond."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.4,
+          "confidence": 0.4,
+          "verdict": "neutral",
+          "reason": "Captures a pawn, securing material gain, but does not exert pressure on the opponent nor forces an immediate response."
+        }
+      ]
+    },
+    {
+      "agent": "endgame",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This move gives check, forcing a response from the opponent and limiting their options, which captures crucial tempo."
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.5786,
+          "confidence": 0.5786,
+          "verdict": "neutral",
+          "reason": "Capturing the opponent's rook can potentially shift the material balance, but it does not directly address immediate threats."
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.8,
+          "confidence": 0.8,
+          "verdict": "support",
+          "reason": "This tactical capture of the pawn eliminates a potential advancing pawn and maintains control over key squares."
+        }
+      ]
+    },
+    {
+      "agent": "verifier",
+      "entries": [
+        {
+          "move_uci": "f5e5",
+          "rank": 1,
+          "utility": 0.391,
+          "confidence": 0.5881500000000001,
+          "verdict": "oppose",
+          "reason": "deterministic facts confirm check"
+        },
+        {
+          "move_uci": "f5f7",
+          "rank": 2,
+          "utility": 0.2881555555555556,
+          "confidence": 0.6241455555555556,
+          "verdict": "oppose",
+          "reason": "captures rook; destination has more attackers than defenders"
+        },
+        {
+          "move_uci": "f5f3",
+          "rank": 3,
+          "utility": 0.22831111111111113,
+          "confidence": 0.6450911111111112,
+          "verdict": "oppose",
+          "reason": "captures pawn; destination has more attackers than defenders"
+        }
+      ]
+    }
+  ],
+  "consensus": {
+    "selected_move": "f5e5",
+    "method": "quorum",
+    "quorum_required": 4,
+    "announcements": {
+      "forcing": "f5e5",
+      "tactics": "f5e5",
+      "material": "f5e5",
+      "position": "f5e5",
+      "endgame": "f5e5",
+      "verifier": "f5e5"
+    },
+    "vote_counts": {
+      "f5e5": 6
+    },
+    "borda_scores": {
+      "f5e5": 11.294075,
+      "f5f7": 5.378836388888889,
+      "f5f3": 0.0
+    },
+    "runoff_candidates": [],
+    "weighted_vote_scores": {},
+    "role_weights": {}
+  },
+  "selected_move_uci": "f5e5",
+  "selected_move_san": "Re5+",
+  "resulting_fen": "8/5R2/1p2P3/p3r3/P6p/1P3Pk1/4K3/8 w - - 3 65",
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "f5e5",
+    "best_score_cp": 249,
+    "selected_score_cp": 277,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  },
+  "metadata": {
+    "created_at": "2026-12-01T16:33:03.581420+00:00",
+    "agent_architecture": "functional",
+    "agent_roles": [
+      "forcing",
+      "tactics",
+      "material",
+      "position",
+      "endgame",
+      "verifier"
+    ],
+    "deterministic_verifier": true,
+    "specialty_registry": {
+      "version": "2026.12.01",
+      "theme_source": "https://github.com/lichess-org/lila/blob/master/modules/puzzle/src/main/PuzzleTheme.scala",
+      "agents": [
+        {
+          "role": "forcing",
+          "display_name": "Forcing & Mate Analyst",
+          "objective": "Find checks, forced replies, mating nets, and king-safety failures.",
+          "rubric": [
+            "Prefer verified mate over every non-mating move.",
+            "Check opponent replies and escape squares before claiming a forced line.",
+            "Distinguish an immediate check from a genuinely forcing continuation."
+          ],
+          "primary_themes": [
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4",
+            "mateIn5",
+            "doubleCheck",
+            "discoveredCheck",
+            "exposedKing",
+            "backRankMate",
+            "smotheredMate",
+            "attackingF2F7",
+            "kingsideAttack",
+            "queensideAttack"
+          ]
+        },
+        {
+          "role": "tactics",
+          "display_name": "Tactical Motif Analyst",
+          "objective": "Detect concrete tactical motifs and short forcing combinations.",
+          "rubric": [
+            "Test forks, pins, skewers, discovered attacks, and overloaded defenders.",
+            "Require a concrete target and follow-up before assigning high utility.",
+            "Penalize attractive moves whose tactical claim has no legal continuation."
+          ],
+          "primary_themes": [
+            "fork",
+            "pin",
+            "skewer",
+            "discoveredAttack",
+            "xRayAttack",
+            "deflection",
+            "attraction",
+            "interference",
+            "intermezzo",
+            "clearance",
+            "collinearMove"
+          ]
+        },
+        {
+          "role": "material",
+          "display_name": "Material & Exchange Analyst",
+          "objective": "Evaluate captures, exchanges, sacrifices, loose pieces, and conversion.",
+          "rubric": [
+            "Account for the value captured and the likely recapture.",
+            "Treat a sacrifice as unverified unless compensation is concrete.",
+            "Prefer stable material gain over unsupported one-move gain."
+          ],
+          "primary_themes": [
+            "capturingDefender",
+            "hangingPiece",
+            "trappedPiece",
+            "sacrifice",
+            "advantage",
+            "crushing"
+          ]
+        },
+        {
+          "role": "position",
+          "display_name": "Position & Defense Analyst",
+          "objective": "Judge mobility, structure, quiet resources, defense, and long-term safety.",
+          "rubric": [
+            "Check whether the move improves coordination or creates a lasting weakness.",
+            "Search for defensive and quiet moves when forcing play is unsound.",
+            "Do not override a verified tactic with a small positional preference."
+          ],
+          "primary_themes": [
+            "opening",
+            "middlegame",
+            "quietMove",
+            "defensiveMove",
+            "equality",
+            "castling"
+          ]
+        },
+        {
+          "role": "endgame",
+          "display_name": "Endgame & Promotion Analyst",
+          "objective": "Evaluate conversion, promotion races, king activity, and endgame technique.",
+          "rubric": [
+            "Prioritize promotion timing, king activity, and passed-pawn control.",
+            "Identify zugzwang and opposition claims only from legal continuations.",
+            "Use endgame-specific evidence only when the deterministic phase is endgame."
+          ],
+          "primary_themes": [
+            "endgame",
+            "rookEndgame",
+            "bishopEndgame",
+            "pawnEndgame",
+            "knightEndgame",
+            "queenEndgame",
+            "queenRookEndgame",
+            "advancedPawn",
+            "promotion",
+            "underPromotion",
+            "zugzwang"
+          ]
+        },
+        {
+          "role": "verifier",
+          "display_name": "Legality & Claim Verifier",
+          "objective": "Challenge unsupported claims and prefer candidates with reproducible evidence.",
+          "rubric": [
+            "Treat deterministic move facts as authoritative and prose claims as hypotheses.",
+            "Reject a claimed mate or capture when the supplied facts do not support it.",
+            "Use uncertainty instead of inventing a continuation that was not supplied."
+          ],
+          "primary_themes": []
+        }
+      ]
+    },
+    "ml_rankers": {
+      "enabled": false,
+      "feature_version": "1.0",
+      "loaded_roles": [],
+      "training_manifest": {}
+    },
+    "ranker_candidate_scores": {},
+    "multi_lora": {
+      "enabled": false
+    },
+    "candidate_count": 3,
+    "message_count": 12,
+    "debate_reasons": [],
+    "initial_selected_move": "f5e5",
+    "model": "gpt-4o-mini",
+    "active_proposers": [
+      "endgame",
+      "forcing",
+      "material",
+      "position",
+      "tactics",
+      "verifier"
+    ],
+    "tactical_safety_count": 1,
+    "tactical_safety_moves": [
+      "f5f3"
+    ],
+    "initial_vote_counts": {
+      "f5e5": 6
+    },
+    "final_vote_counts": {
+      "f5e5": 6
+    },
+    "initial_agreement": 1.0,
+    "final_agreement": 1.0,
+    "agreement_delta": 0.0,
+    "initial_vote_entropy": 0.0,
+    "final_vote_entropy": 0.0,
+    "changed_agents": [],
+    "vote_change_count": 0,
+    "proposal_fallback_count": 0,
+    "ballot_repair_count": 0,
+    "ballot_fallback_count": 0,
+    "provider_metrics": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 2128,
+      "invalid_json_count": 0,
+      "prompt_tokens": 40097,
+      "reasoning_tokens": 0,
+      "request_count": 15,
+      "retry_count": 0
+    },
+    "runtime_seconds": 13.038155000002007
+  }
+}

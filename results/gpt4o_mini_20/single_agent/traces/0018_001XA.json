@@ -1,0 +1,30 @@
+{
+  "signature": "41406270c70aa32e22f0943af8de651540b509b0c69bb98ae6ddb7cc9d71f695",
+  "id": "001XA",
+  "fen": "2r2rk1/pbq1bppp/8/8/2p1N3/P1Bn2P1/2Q2PBP/1R3RK1 w - - 4 24",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "e4f6",
+    "reason": "This move delivers a check to the opponent, forcing them to respond immediately and disrupting their plans. It also puts pressure on the black king and could lead to more tactical possibilities for White.",
+    "confidence": 0.8
+  },
+  "runtime_seconds": 1.544373299999279,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 8586,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 56,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "b1b7",
+    "best_score_cp": 350,
+    "selected_score_cp": -87,
+    "centipawn_loss": 437,
+    "depth": 14,
+    "error": null
+  }
+}

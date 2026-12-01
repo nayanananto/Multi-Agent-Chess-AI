@@ -1,0 +1,30 @@
+{
+  "signature": "beca202c5e171afb17f16856aa9259454fd229fc21a59e92d6d27c8a46197a15",
+  "id": "000c8",
+  "fen": "6k1/Bp3pp1/p3p3/2NpPn1p/5P1q/P2Q1R1P/1P4PK/2r5 b - - 1 28",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "h4h3",
+    "reason": "This move gives check to the opponent's king, forcing them to respond and potentially leading to a tactical advantage. The opponent has limited responses, making it a strong tactical choice.",
+    "confidence": 0.8
+  },
+  "runtime_seconds": 1.4165833000006387,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 6833,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 54,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "h4e1",
+    "best_score_cp": 488,
+    "selected_score_cp": -552,
+    "centipawn_loss": 1040,
+    "depth": 14,
+    "error": null
+  }
+}

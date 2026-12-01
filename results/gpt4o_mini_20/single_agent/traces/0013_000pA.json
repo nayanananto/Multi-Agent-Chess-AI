@@ -1,0 +1,30 @@
+{
+  "signature": "c6ca671af5743eec11bf9a8afc7091bcf417fd47eaceeca784fda0ebab5f0006",
+  "id": "000pA",
+  "fen": "5rk1/5pp1/7p/3p4/1KpPn3/4PPP1/1P2N1P1/r4R1R b - - 0 24",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "f8b8",
+    "reason": "This move checks the opponent's king with no legal replies available for them, leading to a checkmate situation.",
+    "confidence": 0.95
+  },
+  "runtime_seconds": 1.5038662000006298,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 6065,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 41,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "f8b8",
+    "best_score_cp": 99999,
+    "selected_score_cp": 100000,
+    "centipawn_loss": 0,
+    "depth": 14,
+    "error": null
+  }
+}

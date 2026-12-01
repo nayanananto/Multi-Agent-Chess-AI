@@ -1,0 +1,30 @@
+{
+  "signature": "8de6fd59f960a03600493243904bb70aa6ae2c29bf86a03c5a8883c90fb65ca0",
+  "id": "0017R",
+  "fen": "r2qk2r/pp2ppbp/1n1p2p1/3P4/2n5/2NBBP1P/PP3P2/R2QK2R w KQkq - 0 13",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "d1a4",
+    "reason": "This move puts the black king in check and forces a defensive response. Additionally, it positions the queen in a more active square, putting pressure on the queenside. It's important to capitalize on the opponent's weaknesses while also forcing them to react defensively.",
+    "confidence": 0.9
+  },
+  "runtime_seconds": 2.0347690000053262,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 7759,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 70,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "d3c4",
+    "best_score_cp": 349,
+    "selected_score_cp": -734,
+    "centipawn_loss": 1083,
+    "depth": 14,
+    "error": null
+  }
+}

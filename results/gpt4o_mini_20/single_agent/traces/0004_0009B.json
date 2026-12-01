@@ -1,0 +1,30 @@
+{
+  "signature": "3b963e707922e75f411b81f1a71f29f89485242deaa3fb32db1a8d1cb6991fd0",
+  "id": "0009B",
+  "fen": "r2qr1k1/b1p2ppp/p5n1/P1p1p3/4P1n1/B2P2Pb/3NBP1P/RN1QR1K1 w - - 0 17",
+  "model": "gpt-4o-mini",
+  "answer": {
+    "move_uci": "a3c5",
+    "reason": "Capturing the pawn on c5 not only gains material but also opens up lines and creates more activity for White's pieces, enhancing the position and putting pressure on the opponent's structure.",
+    "confidence": 0.85
+  },
+  "runtime_seconds": 1.3598500000007334,
+  "provider_metrics": {
+    "request_count": 1,
+    "retry_count": 0,
+    "invalid_json_count": 0,
+    "prompt_tokens": 4187,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 56,
+    "reasoning_tokens": 0
+  },
+  "engine_evaluation": {
+    "available": true,
+    "best_move": "e2g4",
+    "best_score_cp": 307,
+    "selected_score_cp": -391,
+    "centipawn_loss": 698,
+    "depth": 14,
+    "error": null
+  }
+}
