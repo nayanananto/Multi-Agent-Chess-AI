@@ -8,3 +8,5 @@ __pycache__/
 outputs/
 tools/
 *.egg-info/
+reports/*.html
+tmp/

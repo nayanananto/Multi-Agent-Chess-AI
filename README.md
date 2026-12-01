@@ -33,6 +33,24 @@ Ranking scores include a small confidence adjustment.
 The original field names `ballot`, `vote_counts`, and `consensus` remain in
 JSON traces to preserve the saved experiment format.
 
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Language | Python 3.10+ |
+| Language model | OpenAI GPT-4o mini |
+| API integration | OpenAI Responses API through Python's `urllib.request` |
+| Agent orchestration | Custom Python pipeline with `concurrent.futures.ThreadPoolExecutor` |
+| Chess rules and board facts | `python-chess` |
+| Structured output validation | Pydantic 2 and strict JSON Schema |
+| Configuration | TOML and local `.env` credentials |
+| Evaluation data | Lichess puzzle positions in JSONL |
+| Move-quality evaluation | Stockfish 17.1 through the UCI protocol |
+| Results and checkpoints | JSON traces and summaries |
+| Report figures | Matplotlib |
+| PDF export | Headless Google Chrome or Microsoft Edge |
+| Testing | pytest with saved-response replay and mocked API calls |
+
 ## Setup
 
 Python 3.10 or newer is required.
@@ -101,16 +119,20 @@ of communication.
 
 ## Report and diagrams
 
-Open [the report](reports/MultiAgentChessAI_Methodology_and_Results.html) in a
-browser. It includes the methodology diagram, results, and a real chessboard
-example. The HTML file contains all its images.
+Open [the PDF report](reports/MultiAgentChessAI_Methodology_and_Results.pdf).
+It includes the methodology diagram, results, and a real chessboard example.
 
 Rebuild the report with the optional plotting dependency.
 
 ```powershell
 .venv/Scripts/python.exe -m pip install -e ".[report]"
 .venv/Scripts/python.exe scripts/build_final_project_report.py
+.venv/Scripts/python.exe scripts/export_report_pdf.py
 ```
+
+PDF export requires Google Chrome or Microsoft Edge. Use `--browser` with
+the executable path if it is installed in a different location. The intermediate
+HTML file is generated locally and excluded from Git.
 
 ## Verification
 
