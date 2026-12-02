@@ -10,3 +10,5 @@ tools/
 *.egg-info/
 reports/*.html
 tmp/
+build/
+dist/

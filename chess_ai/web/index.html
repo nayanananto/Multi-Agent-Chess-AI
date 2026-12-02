@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how chess specialists propose moves, exchange reviews, and reach one decision. An interactive Multi-Agent Chess AI demo.">
+  <title>Multi-Agent Chess AI · Interactive lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="demo-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="#view-explore" data-view="explore" aria-label="Multi-Agent Chess AI home"><span class="brand-mark" aria-hidden="true">♞</span><span>Multi-Agent Chess AI<small>THE INTERACTIVE LAB</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button type="button" class="nav-button active" data-view="explore" aria-current="page">Explore</button>
+      <button type="button" class="nav-button" data-view="results">Results</button>
+      <button type="button" class="nav-button" data-view="method">How it works</button>
+    </nav>
+    <span class="model-chip"><span class="status-dot"></span> <span id="model-label">GPT-4o mini</span></span>
+  </header>
+
+  <main id="main">
+    <div id="data-error" class="alert" role="alert" hidden>Demo data could not be loaded. Run the demo data builder, then reload this page.</div>
+    <section id="view-explore" class="view">
+      <div class="page-heading">
+        <div><div class="eyebrow">ONE BOARD. DIFFERENT PERSPECTIVES.</div><h1>Watch a decision take shape<span class="accent">.</span></h1><p>Six specialist views. An exchange of ideas. One chess move.</p></div>
+        <div class="mode-switch" aria-label="Analysis mode"><button type="button" id="replay-mode" class="selected">Recorded replay</button><button type="button" id="live-mode">Live analysis <span class="tiny-arrow">↗</span></button></div>
+      </div>
+
+      <section id="live-panel" class="live-panel" aria-labelledby="live-heading" hidden>
+        <div><span class="eyebrow">YOUR OWN POSITION</span><h2 id="live-heading">Put the specialists to work</h2><p id="live-availability">Checking the local analysis server…</p></div>
+        <form id="live-form"><label for="fen-input">Board position · FEN</label><textarea id="fen-input" rows="2" required spellcheck="false" placeholder="Paste a complete FEN position"></textarea><div class="live-actions"><button type="button" class="text-button" id="use-current-fen">Use the current board</button><button type="submit" class="primary-button" id="analyze-button" disabled>Analyze position <span aria-hidden="true">→</span></button></div><p class="fine-print">Five model specialists and a local verifier. A normal run makes 15 API requests. Your key stays on the server.</p></form>
+        <div id="live-progress" role="status" hidden><span class="spinner"></span><span id="live-progress-text"></span></div><p id="live-error" class="inline-error" role="alert" hidden></p>
+      </section>
+
+      <div class="position-bar">
+        <div class="position-picker"><label for="case-select">PUZZLE LIBRARY</label><select id="case-select"></select><span id="case-rating" class="muted"></span></div>
+        <div class="position-tools"><label class="visually-hidden" for="case-filter">Filter positions</label><select id="case-filter"><option value="all">All positions</option><option value="corrected">Changed to correct</option><option value="regressed">Changed to incorrect</option><option value="unchanged_correct">Correct · same choice</option><option value="unchanged_wrong">Incorrect · same choice</option></select><button type="button" class="icon-button" id="previous-case" aria-label="Previous position">←</button><button type="button" class="icon-button" id="next-case" aria-label="Next position">→</button></div>
+      </div>
+
+      <section class="timeline-panel" aria-label="Workflow playback">
+        <div class="timeline-heading"><div><span id="playback-label" class="replay-label"><span class="status-dot"></span> RECORDED REPLAY</span><span class="timeline-hint">Real saved outputs · playback speed is illustrative</span></div><div class="playback-tools"><button type="button" class="icon-button" id="previous-stage" aria-label="Previous stage">‹</button><button type="button" class="play-button" id="play-toggle">▶ Replay workflow</button><button type="button" class="icon-button" id="next-stage" aria-label="Next stage">›</button></div></div>
+        <div id="timeline" class="timeline"></div>
+        <div class="stage-description"><span id="phase-number">06 / 06</span><p id="phase-description"></p></div>
+      </section>
+
+      <div class="explorer-grid">
+        <section class="board-panel panel" aria-labelledby="board-heading">
+          <div class="panel-heading"><div><span class="eyebrow" id="turn-label">BLACK TO MOVE</span><h2 id="board-heading">The position</h2></div><button type="button" class="icon-button" id="flip-board" aria-label="Flip board orientation" title="Flip board">⇅</button></div>
+          <div class="board-shell"><div id="chessboard" class="chessboard" role="img" aria-label="Chess position"></div><svg id="board-arrows" class="board-arrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
+          <div class="board-toolbar"><div class="segmented" aria-label="Board preview"><button type="button" id="board-before" class="selected">Before move</button><button type="button" id="board-after">Preview move</button></div><span id="preview-label" class="mono"></span></div>
+          <div id="board-facts" class="board-facts"></div>
+          <div id="position-themes" class="board-facts" aria-label="Dataset chess themes"></div>
+          <div class="candidate-heading"><h3>Candidate moves <span id="candidate-count" class="count-badge"></span></h3><span class="muted">Click to inspect</span></div><div id="candidate-list" class="candidate-list"></div>
+          <div id="move-inspector" class="move-inspector"></div>
+          <details class="fen-details"><summary>Inspect the board position</summary><div class="fen-code" id="fen-value"></div><button type="button" class="text-button" id="copy-fen">Copy FEN</button><p class="fine-print">Board facts come from python-chess. Agent comments are model-generated opinions.</p></details>
+        </section>
+
+        <div class="analysis-column">
+          <section class="panel agents-panel" aria-labelledby="agents-heading"><div class="panel-heading"><div><span class="eyebrow">SPECIALIST WORKSPACE</span><h2 id="agents-heading">Different questions. Shared board.</h2></div><span class="small-tag">5 LLM + 1 rules</span></div><p class="panel-intro" id="agents-stage-label">Each specialist brings a different chess objective.</p><div id="agent-cards" class="agent-grid"></div><div class="orchestration-note"><span aria-hidden="true">⌘</span><p><strong>The orchestrator coordinates the stages.</strong> It collects proposals, routes reviews, and combines preferences using public rules.</p></div></section>
+          <section id="decision-panel" class="decision-panel" aria-labelledby="decision-heading"></section>
+        </div>
+      </div>
+
+      <section class="panel reasoning-panel" aria-labelledby="reasoning-heading">
+        <div class="panel-heading"><div><span class="eyebrow">OPEN THE PROCESS</span><h2 id="reasoning-heading">See what happens between agents</h2></div><button type="button" class="text-button" id="export-trace">Download this trace ↓</button></div>
+        <div class="tabs" role="tablist" aria-label="Analysis details"><button role="tab" id="tab-exchange" data-tab="exchange" aria-selected="true" aria-controls="detail-exchange">Communication <span id="message-total" class="count-badge"></span></button><button role="tab" id="tab-rankings" data-tab="rankings" aria-selected="false" aria-controls="detail-rankings" tabindex="-1">Rankings & changes</button><button role="tab" id="tab-proposals" data-tab="proposals" aria-selected="false" aria-controls="detail-proposals" tabindex="-1">Proposal trail</button></div>
+        <div id="detail-exchange" role="tabpanel" aria-labelledby="tab-exchange"><div class="exchange-grid"><div class="graph-column"><div id="network-graph" class="network-graph"></div><p class="fine-print">Lines show configured review links. Select a specialist to filter the recorded messages. Reviews are shared with all agents before revised rankings.</p><button type="button" id="clear-agent-filter" class="text-button" hidden>Show all agents</button></div><div class="message-column"><div class="message-toolbar"><h3 id="messages-heading">Peer reviews</h3><label class="visually-hidden" for="stance-filter">Filter message stance</label><select id="stance-filter"><option value="all">All reviews</option><option value="support">Support</option><option value="oppose">Challenge</option><option value="neutral">Neutral</option></select></div><div id="message-list" class="message-list"></div></div></div></div>
+        <div id="detail-rankings" role="tabpanel" aria-labelledby="tab-rankings" hidden><div class="ranking-intro"><div><h3>Who changed their preference?</h3><p>Each cell shows a candidate's rank: initial → revised. Lower is preferred.</p></div><span id="changed-count" class="small-tag"></span></div><div class="table-scroll"><table id="ranking-table"></table></div><div id="preference-changes" class="preference-changes"></div><p class="fine-print">Rankings are model opinions. Confidence is subjective, not a probability of correctness. Repeated model calls can change outputs even without messages.</p></div>
+        <div id="detail-proposals" role="tabpanel" aria-labelledby="tab-proposals" hidden><p class="panel-intro">Original proposals are preserved below, including duplicate moves and any rule-based tactical additions.</p><div id="proposal-trail" class="proposal-trail"></div></div>
+      </section>
+      <div class="explore-footer"><span id="trace-origin"></span><span>No engine advice is given to the model agents.</span></div>
+    </section>
+
+    <section id="view-results" class="view" hidden><div class="page-heading"><div><div class="eyebrow">THE RECORDED EXPERIMENT</div><h2 class="page-title">A small test. An open process<span class="accent">.</span></h2><p>Both methods chose moves on the same 20 Lichess puzzle positions.</p></div><span class="small-tag">GPT-4o mini · 20 matched cases</span></div><div id="result-metrics" class="result-metrics"></div><div class="results-grid"><section class="panel"><div class="panel-heading"><div><span class="eyebrow">PUZZLE ACCURACY</span><h3>One perspective vs. several</h3></div></div><div id="accuracy-chart"></div><p class="fine-print">One recorded run per method on 20 development positions. The workflows use different amounts of computation.</p></section><section class="panel"><div class="panel-heading"><div><span class="eyebrow">AFTER THE MESSAGE ROUND</span><h3>Three final choices changed</h3></div></div><div id="communication-chart"></div><p class="fine-print">These are observed changes after the message round, not proof that individual messages caused them.</p></section></div><section class="panel"><div class="panel-heading"><div><span class="eyebrow">EVERY POSITION, NOT JUST THE WINS</span><h3>Explore the evidence</h3></div></div><div class="table-scroll"><table id="results-table"></table></div></section></section>
+
+    <section id="view-method" class="view" hidden><div class="page-heading"><div><div class="eyebrow">THE IDEA BEHIND THE DEMO</div><h2 class="page-title">Coordination is the experiment<span class="accent">.</span></h2><p>Several specialist perspectives, connected through a structured workflow.</p></div></div><div class="method-intro"><p>This project explores how multiple AI agents can work together to choose a chess move. Their roles are based on groups of chess ideas: forks, pins, discovered attacks, mating threats, defense, material, and endgames.</p><p>All five language-model specialists use GPT-4o mini with different role prompts. A sixth, rule-based verifier uses local board facts. The system coordinates their tasks, shares short reviews, and combines their preferences.</p></div><div id="method-stages" class="method-stages"></div><div class="results-grid"><section class="panel"><span class="eyebrow">WHAT IS COMPUTED</span><h3>Rules provide the board facts</h3><p>Python-chess checks move legality, captures, checks, immediate mate, and legal replies. A fixed routine may add tactical candidates. These facts do not guarantee that a move is strategically strong.</p></section><section class="panel"><span class="eyebrow">WHAT THE AGENTS CONTRIBUTE</span><h3>Specialists interpret the choices</h3><p>Agents propose moves and provide short reasons. They rank the shared candidates, review related specialists' proposals, and rank the candidates again after reading the messages.</p></section></div><section class="panel method-selection"><span class="eyebrow">ONE MOVE, THROUGH SHARED RULES</span><h3>Equal top-choice preferences</h3><p>Every agent contributes one top choice. Four matching choices select a move. Otherwise, confidence-adjusted ranking points choose a final pair, and relative rankings determine the selection. The orchestrator applies these rules; it does not ask a separate manager model to pick its favorite.</p><p class="fine-print">Stockfish is used only to evaluate the selected move afterward. Model-written chess claims can still be wrong. The trace lets you inspect those claims rather than presenting them as verified facts.</p></section></section>
+  </main>
+  <footer class="site-footer"><span>Multi-Agent Chess AI <span class="footer-divider">/</span> An experiment you can inspect.</span><span>Python · OpenAI · python-chess · Stockfish</span></footer>
+  <dialog id="agent-dialog"><div class="dialog-heading"><div><span class="eyebrow">SPECIALIST INSPECTOR</span><h2 id="agent-dialog-title"></h2></div><button type="button" id="close-agent-dialog" class="icon-button" aria-label="Close specialist details">×</button></div><div id="agent-dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

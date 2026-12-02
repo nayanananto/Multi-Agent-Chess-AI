@@ -1,0 +1,18 @@
+# Packaged copy of config/openai.toml, checked for equality by tests.
+[council]
+provider = "openai"
+max_candidates_per_agent = 1
+quorum = 4
+max_workers = 5
+enable_communication = true
+min_relation_strength = 1.0
+max_messages_per_agent = 2
+message_influence = 0.08
+deterministic_verifier = true
+
+[llm]
+model = "gpt-4o-mini"
+reasoning_effort = "none"
+max_output_tokens = 4096
+max_retries = 2
+timeout_seconds = 120

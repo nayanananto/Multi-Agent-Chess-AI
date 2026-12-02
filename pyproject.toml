@@ -15,9 +15,13 @@ report = ["matplotlib>=3.7"]
 
 [project.scripts]
 multi-agent-chess-ai = "chess_ai.cli:main"
+chess-ai-demo = "chess_ai.demo:main"
 
 [tool.setuptools.packages.find]
 include = ["chess_ai*"]
+
+[tool.setuptools.package-data]
+chess_ai = ["web/*.html", "web/*.css", "web/*.js", "demo_config.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

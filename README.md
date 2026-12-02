@@ -96,6 +96,42 @@ JSON traces to preserve the saved experiment format.
 | Report figures | Matplotlib |
 | PDF export | Headless Google Chrome or Microsoft Edge |
 | Testing | pytest with saved-response replay and mocked API calls |
+| Interactive demo | HTML, CSS, JavaScript, SVG and a local Python HTTP server |
+
+## Interactive demo
+
+Explore the real experiment on a chessboard. Step through specialist proposals,
+candidate rankings, peer messages and the selected move. Inspect agent roles,
+preview candidate moves, and compare the results on all 20 saved positions.
+
+**Without installing anything:** open [the demo](chess_ai/web/index.html) from
+your downloaded project folder. It runs locally with recorded data and makes
+no API requests. GitHub's file viewer does not execute the app.
+
+**With a local server:** run this command from the project folder after setup:
+
+```powershell
+python -m chess_ai.demo
+```
+
+Open `http://127.0.0.1:8765`. To enable analysis of a new FEN position with
+the existing GPT-4o mini workflow, keep your API key in `.env` and run:
+
+```powershell
+python -m chess_ai.demo --live
+```
+
+Live analysis uses paid API requests and saves its trace in `outputs/demo/`.
+The demo shows actual phase progress while the workflow runs. Live mode is
+restricted to localhost. Recorded playback remains available without a key.
+
+To rebuild the portable demo ZIP for sharing or static hosting:
+
+```powershell
+python scripts/build_interactive_demo.py
+```
+
+See [DEMO.md](DEMO.md) for the controls, hosting instructions and verification.
 
 ## Setup
 

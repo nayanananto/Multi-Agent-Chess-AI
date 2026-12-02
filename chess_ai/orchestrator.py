@@ -66,7 +66,11 @@ class ChessSystem:
                 results[pending[future]] = future.result()
         return results
 
-    def decide(self, fen):
+    def decide(self, fen, *, on_event=None):
+        def announce(stage, detail):
+            if on_event is not None:
+                on_event(stage, detail)
+
         started = time.perf_counter()
         before = self.provider.metrics()
         board = chess.Board(fen)
@@ -75,6 +79,10 @@ class ChessSystem:
         settings = self.config.council
         legal = sorted(board.legal_moves, key=lambda move: move.uci())
         edges = functional_interaction_graph()
+        announce(
+            "proposals",
+            "Five model specialists and the local verifier are preparing proposals.",
+        )
         generated = self._parallel(
             lambda role: self.agents[role].propose(
                 board.copy(stack=False), legal, settings.max_candidates_per_agent
@@ -98,12 +106,19 @@ class ChessSystem:
         candidates = [candidates_by_uci[uci] for uci in sorted(candidates_by_uci)]
         if not candidates:
             raise RuntimeError("No legal candidate was produced.")
+        announce(
+            "initial",
+            "Agents are ranking the shared legal candidate set independently.",
+        )
         initial_results = self._parallel(
             lambda role: self.agents[role].ballot(
                 board.copy(stack=False), candidates, [], 0.0, proposals
             )
         )
         initial = [initial_results[role] for role in self.roles]
+        announce(
+            "messages", "Routing peer reviews along the specialist interaction graph."
+        )
         messages = (
             build_messages(
                 proposals,
@@ -114,6 +129,10 @@ class ChessSystem:
             )
             if settings.enable_communication
             else []
+        )
+        announce(
+            "revised",
+            "Agents are reviewing peer messages and revising candidate rankings.",
         )
         final_results = (
             self._parallel(
@@ -129,6 +148,10 @@ class ChessSystem:
             else initial_results
         )
         final = [final_results[role] for role in self.roles]
+        announce(
+            "decision",
+            "Combining equal top-choice preferences and verifying the selected move.",
+        )
         first_choices, last_choices = announcements(initial), announcements(final)
         consensus = reach_consensus(final, settings.quorum)
         initial_selected = reach_consensus(initial, settings.quorum).selected_move
