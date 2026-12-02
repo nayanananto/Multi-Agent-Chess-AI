@@ -12,7 +12,15 @@ from chess_ai.demo_data import WEB_ROOT, write_demo_data
 
 def main():
     write_demo_data()
-    assets = ("index.html", "styles.css", "app.js", "demo-data.js")
+    assets = (
+        "index.html",
+        "styles.css",
+        "app.js",
+        "demo-data.js",
+        "pieces.js",
+        "play.html",
+        "play.js",
+    )
     missing = [name for name in assets if not (WEB_ROOT / name).is_file()]
     if missing:
         raise SystemExit("Missing demo assets: " + ", ".join(missing))

@@ -56,17 +56,24 @@ class ChessSystem:
             for role in self.roles
         }
 
-    def _parallel(self, function):
+    def _parallel(self, function, on_complete=None):
         results = {}
         with ThreadPoolExecutor(
             max_workers=self.config.council.max_workers
         ) as executor:
             pending = {executor.submit(function, role): role for role in self.roles}
             for future in as_completed(pending):
-                results[pending[future]] = future.result()
+                role = pending[future]
+                results[role] = future.result()
+                if on_complete:
+                    on_complete(role, results[role])
         return results
 
-    def decide(self, fen, *, on_event=None):
+    def decide(self, fen, *, on_event=None, on_activity=None):
+        def publish(kind, payload):
+            if on_activity is not None:
+                on_activity(kind, payload)
+
         def announce(stage, detail):
             if on_event is not None:
                 on_event(stage, detail)
@@ -79,6 +86,15 @@ class ChessSystem:
         settings = self.config.council
         legal = sorted(board.legal_moves, key=lambda move: move.uci())
         edges = functional_interaction_graph()
+        publish(
+            "tool",
+            {
+                "name": "python-chess",
+                "legal_moves": [m.uci() for m in legal],
+                "in_check": board.is_check(),
+                "detail": "Computed legal moves and board status locally; this is a Python function, not an LLM tool invocation.",
+            },
+        )
         announce(
             "proposals",
             "Five model specialists and the local verifier are preparing proposals.",
@@ -86,7 +102,15 @@ class ChessSystem:
         generated = self._parallel(
             lambda role: self.agents[role].propose(
                 board.copy(stack=False), legal, settings.max_candidates_per_agent
-            )
+            ),
+            on_complete=lambda role, value: publish(
+                "agent",
+                {
+                    "role": role,
+                    "stage": "proposals",
+                    "proposals": [p.model_dump() for p in value],
+                },
+            ),
         )
         proposals = [proposal for role in self.roles for proposal in generated[role]]
         safety = []
@@ -106,6 +130,7 @@ class ChessSystem:
         candidates = [candidates_by_uci[uci] for uci in sorted(candidates_by_uci)]
         if not candidates:
             raise RuntimeError("No legal candidate was produced.")
+        publish("proposals", {"proposals": [p.model_dump() for p in proposals]})
         announce(
             "initial",
             "Agents are ranking the shared legal candidate set independently.",
@@ -113,9 +138,14 @@ class ChessSystem:
         initial_results = self._parallel(
             lambda role: self.agents[role].ballot(
                 board.copy(stack=False), candidates, [], 0.0, proposals
-            )
+            ),
+            on_complete=lambda role, value: publish(
+                "agent",
+                {"role": role, "stage": "initial", "ranking": value.model_dump()},
+            ),
         )
         initial = [initial_results[role] for role in self.roles]
+        publish("initial", {"rankings": [b.model_dump() for b in initial]})
         announce(
             "messages", "Routing peer reviews along the specialist interaction graph."
         )
@@ -130,6 +160,13 @@ class ChessSystem:
             if settings.enable_communication
             else []
         )
+        publish(
+            "messages",
+            {
+                "messages": [m.model_dump() for m in messages],
+                "edges": [e.model_dump() for e in edges],
+            },
+        )
         announce(
             "revised",
             "Agents are reviewing peer messages and revising candidate rankings.",
@@ -142,12 +179,17 @@ class ChessSystem:
                     messages,
                     settings.message_influence,
                     proposals,
-                )
+                ),
+                on_complete=lambda role, value: publish(
+                    "agent",
+                    {"role": role, "stage": "revised", "ranking": value.model_dump()},
+                ),
             )
             if settings.enable_communication
             else initial_results
         )
         final = [final_results[role] for role in self.roles]
+        publish("revised", {"rankings": [b.model_dump() for b in final]})
         announce(
             "decision",
             "Combining equal top-choice preferences and verifying the selected move.",
@@ -158,6 +200,7 @@ class ChessSystem:
         selected = chess.Move.from_uci(consensus.selected_move)
         if selected not in board.legal_moves:
             raise AssertionError("Aggregation selected an illegal move.")
+        publish("decision", consensus.model_dump())
         san = board.san(selected)
         evaluation = evaluate_selected_move(board, selected, self.config.stockfish)
         resulting = board.copy(stack=False)

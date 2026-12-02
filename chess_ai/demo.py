@@ -17,6 +17,7 @@ from .config import load_config
 from .demo_data import PROJECT_ROOT, WEB_ROOT, make_case, write_demo_data
 from .orchestrator import ChessSystem
 from .providers import OpenAIProviderError
+from .gameplay import GameStore
 
 ASSETS = {
     "/": ("index.html", "text/html"),
@@ -24,6 +25,10 @@ ASSETS = {
     "/app.js": ("app.js", "text/javascript"),
     "/styles.css": ("styles.css", "text/css"),
     "/demo-data.js": ("demo-data.js", "text/javascript"),
+    "/play": ("play.html", "text/html"),
+    "/play.html": ("play.html", "text/html"),
+    "/play.js": ("play.js", "text/javascript"),
+    "/pieces.js": ("pieces.js", "text/javascript"),
 }
 
 
@@ -69,18 +74,22 @@ class DemoState:
         self.lock = Lock()
         self.jobs = {}
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="chess-demo")
+        self.gameplay = GameStore(self)
 
     def status(self):
-        with self.lock:
+        with self.gameplay.lock, self.lock:
             return {
                 "live_enabled": self.live,
                 "model": self.config.llm.model,
-                "busy": any(j["status"] == "running" for j in self.jobs.values()),
+                "busy": any(j["status"] == "running" for j in self.jobs.values())
+                or any(g["busy"] for g in self.gameplay.games.values()),
             }
 
     def submit(self, fen):
-        with self.lock:
-            if any(j["status"] == "running" for j in self.jobs.values()):
+        with self.gameplay.lock, self.lock:
+            if any(j["status"] == "running" for j in self.jobs.values()) or any(
+                g["busy"] for g in self.gameplay.games.values()
+            ):
                 raise RuntimeError(
                     "An analysis is already running. Please wait for it to finish."
                 )
@@ -167,6 +176,18 @@ def make_server(host="127.0.0.1", port=8765, *, state=None):
 
         def do_GET(self):
             path = urlsplit(self.path).path
+            if path.startswith("/api/games/"):
+                try:
+                    parts = path.split("/")
+                    if len(parts) == 6 and parts[4] == "analysis":
+                        return self.respond(
+                            200, state.gameplay.analysis(parts[3], parts[5])
+                        )
+                    return self.respond(200, state.gameplay.get(path.split("/")[-1]))
+                except KeyError:
+                    return self.respond(
+                        404, {"error": "Match not found. Start a new match."}
+                    )
             if path == "/api/status":
                 return self.respond(200, state.status())
             if path.startswith("/api/jobs/"):
@@ -188,7 +209,12 @@ def make_server(host="127.0.0.1", port=8765, *, state=None):
             self.respond(404, {"error": "Page not found."})
 
         def do_POST(self):
-            if urlsplit(self.path).path != "/api/analyze":
+            path = urlsplit(self.path).path
+            if (
+                path != "/api/analyze"
+                and path != "/api/games"
+                and not path.startswith("/api/games/")
+            ):
                 return self.respond(404, {"error": "Page not found."})
             # Block cross-site forms/fetches from spending a local API key.
             host_header = self.headers.get("Host", "")
@@ -219,7 +245,8 @@ def make_server(host="127.0.0.1", port=8765, *, state=None):
                 payload = json.loads(self.rfile.read(size))
                 if not isinstance(payload, dict):
                     raise ValueError("Send an object containing a FEN position.")
-                fen = validate_fen(payload.get("fen"))
+                if path == "/api/analyze":
+                    fen = validate_fen(payload.get("fen"))
             except (ValueError, UnicodeError) as error:
                 return self.respond(
                     400,
@@ -231,6 +258,38 @@ def make_server(host="127.0.0.1", port=8765, *, state=None):
                         )
                     },
                 )
+            if path.startswith("/api/games"):
+                try:
+                    if path == "/api/games":
+                        return self.respond(
+                            201, state.gameplay.create(payload.get("color"))
+                        )
+                    parts = path.split("/")
+                    if len(parts) != 5:
+                        raise KeyError()
+                    game_id, action = parts[3:]
+                    if (
+                        action in {"move", "ai"}
+                        and type(payload.get("version")) is not int
+                    ):
+                        raise ValueError("Include the current board version.")
+                    if action == "move":
+                        result = state.gameplay.move(
+                            game_id, payload.get("move"), payload["version"]
+                        )
+                    elif action == "ai":
+                        return self.respond(
+                            202, state.gameplay.start_ai(game_id, payload["version"])
+                        )
+                    elif action in {"resign", "claim-draw"}:
+                        result = state.gameplay.finish(game_id, action)
+                    else:
+                        raise KeyError()
+                    return self.respond(200, result)
+                except KeyError:
+                    return self.respond(404, {"error": "Match or action not found."})
+                except ValueError as error:
+                    return self.respond(400, {"error": str(error)})
             try:
                 job_id = state.submit(fen)
             except RuntimeError as error:

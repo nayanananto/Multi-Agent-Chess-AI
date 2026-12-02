@@ -100,6 +100,29 @@ JSON traces to preserve the saved experiment format.
 
 ## Interactive demo
 
+### Play a full match against the agents
+
+Run `python -m chess_ai.demo --live` from your activated project environment,
+then open **http://127.0.0.1:8765/play**. Keep `OPENAI_API_KEY` in the local
+project `.env` or environment. Choose white or black, click a piece and a
+highlighted destination, and watch the specialists respond.
+
+The server validates every move using python-chess, including promotion,
+castling, en passant, checkmate and draws. The AI uses our existing five
+specialists plus a local verifier, peer reviews and preference aggregation.
+The activity panel exposes phase progress, individual specialist completions,
+proposals, reviews and the selection. It displays short model explanations,
+not hidden model reasoning. Board computations are labelled separately.
+
+Matches save automatically under `outputs/demo/games/` and resume after a
+browser or server restart. PGN export and per-turn analysis archives are
+available. Normal AI turns use 15 API requests, plus any retries. This is
+relaxed turn-based play; no chess clock is imposed. Failed analysis preserves
+the board and can be retried. Closing the browser does not cancel paid requests.
+
+Recorded replay below remains free and works without a server. Gameplay
+requires the live Python backend; the static replay ZIP alone cannot run it.
+
 Explore the real experiment on a chessboard. Step through specialist proposals,
 candidate rankings, peer messages and the selected move. Inspect agent roles,
 preview candidate moves, and compare the results on all 20 saved positions.

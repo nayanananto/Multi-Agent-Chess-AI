@@ -1,5 +1,37 @@
 # Interactive demo
 
+## Human versus multi-agent gameplay
+
+Start `python -m chess_ai.demo --live` and open `/play` on the local demo
+server. Choose your color. White moves first, so choosing black starts an AI
+opening turn. Select your piece and a highlighted square; choose a piece type
+when promoting a pawn. Server-side chess rules decide which moves are legal.
+
+During an AI turn, the activity panel shows actual phase events and specialist
+completions. Proposals, initial rankings, peer messages and revised rankings
+are published as those outputs become available. The board changes only after
+the chosen move is validated. These are public model explanations and local
+computations; the application does not expose private chain-of-thought or
+invent tool calls. The engine is not used to choose the agents' move.
+
+The match records SAN/UCI move history and can be exported as PGN. Browsing
+history is read-only. Checkmate, stalemate, insufficient material, fivefold
+repetition and the seventy-five-move rule finish the game automatically.
+The human can claim an eligible repetition/fifty-move draw on their turn;
+the AI claims an eligible draw before starting another paid analysis.
+Resignation and draw claims wait until the active AI turn finishes.
+
+The browser remembers the match identifier. The server checkpoints every move
+and completed AI analysis in `outputs/demo/games/`. Resume requires the same
+server output folder. An interrupted AI turn is marked for retry rather than
+silently replayed. Each AI turn's trace is archived and available through
+`GET /api/games/{id}/analysis/{ply}`. Up to 50 matches are retained per output
+folder. The API uses board versions to reject stale or duplicate moves.
+
+Gameplay requires the local backend with live mode enabled and a valid key.
+The static site only provides recorded exploration. No live model run is
+required by the automated tests; synthetic outputs exercise the real pipeline.
+
 The demo makes the multi-agent workflow inspectable. It uses all 20 positions
 from the reported GPT-4o mini experiment, including successful choices, missed
 moves, and decisions that changed after peer messages.
