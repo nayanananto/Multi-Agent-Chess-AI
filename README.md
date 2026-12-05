@@ -1,5 +1,10 @@
 # Multi-Agent Chess AI
 
+[![Human versus AI gameplay, with specialist proposals and changing preferences](docs/assets/gameplay-preview.gif)](docs/assets/gameplay-preview.mp4)
+
+Three recorded human–AI exchanges, with agent activity beside the board.
+[Watch the sharper MP4](docs/assets/gameplay-preview.mp4).
+
 Multi-Agent Chess AI explores how several AI agents can work together to
 choose a chess move. The main focus is **multi-agent orchestration and analysis
 exchange**. The system assigns different chess responsibilities, coordinates
